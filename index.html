@@ -1,0 +1,6258 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="dark">
+
+    <title>Charles Clement — Freelance Voice-Over Artist</title>
+
+    <meta
+        name="description"
+        content="Charles Clement is a freelance voice-over artist delivering warm, clear and engaging reads for commercials, explainer videos, social media ads, narration and character voices. Listen to his demos and book a read."
+    >
+
+    <meta name="author" content="Charles Clement">
+
+    <meta
+        property="og:title"
+        content="Charles Clement — Freelance Voice-Over Artist"
+    >
+
+    <meta
+        property="og:description"
+        content="Hear the difference. Explore Charles Clement's voice-over demos and find the right voice for your brand."
+    >
+
+    <meta property="og:type" content="website">
+
+    <!-- Inline microphone favicon -->
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0a0a'/%3E%3Crect x='23' y='9' width='18' height='31' rx='9' fill='%23f5f5f5'/%3E%3Cpath d='M16 31a16 16 0 0 0 32 0M32 47v8M24 55h16' fill='none' stroke='%23f5f5f5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    >
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* =====================================================
+           01. DESIGN SYSTEM
+        ===================================================== */
+
+        :root {
+            --background: #0a0a0a;
+            --text: #f5f5f5;
+            --text-soft: #8a8a8a;
+            --card: #161616;
+            --border: #2a2a2a;
+            --light-grey: #d9d9d9;
+
+            --font-heading: "Anton", Impact, sans-serif;
+            --font-body: "Inter", Arial, sans-serif;
+
+            --radius: 24px;
+            --gutter: clamp(18px, 4vw, 72px);
+            --container: 1800px;
+            --nav-height: 74px;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+
+        /* =====================================================
+           02. RESET AND GLOBAL STYLES
+        ===================================================== */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            width: 100%;
+            max-width: 100%;
+
+            background: var(--background);
+            color-scheme: dark;
+
+            overflow-x: hidden;
+            overflow-x: clip;
+
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 18px);
+
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            position: relative;
+
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            overflow-x: hidden;
+            overflow-x: clip;
+
+            background: var(--background);
+            color: var(--text);
+
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.6;
+
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.is-loading,
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        main,
+        section,
+        header,
+        footer,
+        article,
+        nav,
+        div {
+            min-width: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+            accent-color: var(--text);
+        }
+
+        button {
+            appearance: none;
+            border: none;
+
+            background: transparent;
+            color: inherit;
+
+            cursor: pointer;
+        }
+
+        button,
+        a,
+        input {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        a {
+            touch-action: manipulation;
+        }
+
+        a,
+        a:visited {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul,
+        ol {
+            list-style: none;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        ::selection {
+            background: var(--text);
+            color: var(--background);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 5px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container);
+
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+        }
+
+        .site-main {
+            position: relative;
+            width: 100%;
+        }
+
+        .card,
+        .image-panel {
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: var(--card);
+        }
+
+        .sr-only {
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            margin: -1px;
+            padding: 0;
+
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            clip-path: inset(50%);
+
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 10001;
+            top: 12px;
+            left: 12px;
+
+            padding: 12px 20px;
+
+            background: var(--text);
+            color: var(--background) !important;
+
+            border-radius: 100px;
+
+            transform: translateY(-160%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           03. GLOBAL BUTTONS
+        ===================================================== */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 9px;
+
+            min-height: 50px;
+            max-width: 100%;
+
+            padding: 0 22px;
+
+            border: 1px solid transparent;
+            border-radius: 100px;
+
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.02em;
+
+            white-space: nowrap;
+
+            transition:
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.35s var(--ease);
+        }
+
+        .btn--primary,
+        .btn--primary:visited {
+            background: var(--text);
+            color: var(--background);
+            border-color: var(--text);
+        }
+
+        .btn--outline,
+        .btn--outline:visited {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn svg {
+            transition: transform 0.35s var(--ease);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn--primary:hover {
+                background: var(--light-grey);
+                border-color: var(--light-grey);
+                transform: translateY(-3px);
+            }
+
+            .btn--outline:hover {
+                background: var(--text);
+                border-color: var(--text);
+                color: var(--background);
+                transform: translateY(-3px);
+            }
+
+            .btn:hover svg {
+                transform: translateX(3px);
+            }
+        }
+
+
+        /* =====================================================
+           04. REUSABLE MONOCHROME SWIRL
+
+           Add class="swirl" to any panel.
+        ===================================================== */
+
+        .swirl {
+            position: relative;
+            isolation: isolate;
+
+            overflow: hidden;
+
+            background: var(--background);
+
+            --swirl-speed: 28s;
+            --swirl-opacity: 1;
+            --swirl-center-x: 50%;
+            --swirl-center-y: 50%;
+        }
+
+        .swirl::before {
+            content: "";
+
+            position: absolute;
+            z-index: -2;
+            inset: -35%;
+
+            opacity: var(--swirl-opacity);
+
+            pointer-events: none;
+
+            background:
+                conic-gradient(
+                    from 25deg at
+                    var(--swirl-center-x)
+                    var(--swirl-center-y),
+
+                    #0a0a0a 0deg,
+                    #8a8a8a 40deg,
+                    #f5f5f5 75deg,
+                    #2a2a2a 115deg,
+                    #0a0a0a 148deg,
+                    #8a8a8a 192deg,
+                    #d9d9d9 230deg,
+                    #f5f5f5 258deg,
+                    #2a2a2a 305deg,
+                    #0a0a0a 360deg
+                ),
+
+                repeating-radial-gradient(
+                    ellipse 48% 42% at
+                    var(--swirl-center-x)
+                    var(--swirl-center-y),
+
+                    #0a0a0a 0%,
+                    #0a0a0a 1.2%,
+                    #161616 1.65%,
+                    #2a2a2a 2.1%,
+                    #8a8a8a 2.65%,
+                    #d9d9d9 3.15%,
+                    #f5f5f5 3.45%,
+                    #8a8a8a 3.95%,
+                    #2a2a2a 4.6%,
+                    #161616 5.1%,
+                    #0a0a0a 5.8%,
+                    #0a0a0a 6.8%,
+                    #2a2a2a 7.2%,
+                    #8a8a8a 7.6%,
+                    #d9d9d9 7.85%,
+                    #2a2a2a 8.2%,
+                    #0a0a0a 8.9%
+                );
+
+            background-blend-mode: multiply;
+
+            filter: url(#swirl-distortion);
+
+            transform-origin: center;
+
+            animation:
+                swirl-rotate
+                var(--swirl-speed)
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+        .swirl::after {
+            content: "";
+
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse 34% 28% at
+                    var(--swirl-center-x)
+                    var(--swirl-center-y),
+
+                    rgba(10, 10, 10, 1) 0%,
+                    rgba(10, 10, 10, 0.98) 24%,
+                    rgba(10, 10, 10, 0.85) 48%,
+                    rgba(10, 10, 10, 0.35) 75%,
+                    transparent 100%
+                ),
+
+                radial-gradient(
+                    ellipse at center,
+                    transparent 30%,
+                    rgba(10, 10, 10, 0.12) 55%,
+                    rgba(10, 10, 10, 0.48) 80%,
+                    rgba(10, 10, 10, 0.85) 100%
+                );
+        }
+
+        @keyframes swirl-rotate {
+            0% {
+                transform: rotate(-9deg) scale(1.08);
+            }
+
+            50% {
+                transform: rotate(0deg) scale(1.15);
+            }
+
+            100% {
+                transform: rotate(9deg) scale(1.08);
+            }
+        }
+
+        .svg-filters {
+            position: absolute;
+
+            width: 0;
+            height: 0;
+
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           05. LOADING SCREEN
+        ===================================================== */
+
+        .loader {
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+
+            display: grid;
+            place-items: center;
+
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+
+            overflow: hidden;
+
+            background: var(--background);
+
+            /*
+             * CSS safety fallback prevents a permanent
+             * overlay if JavaScript initialization fails.
+             */
+
+            animation: loader-safety 0s 5s forwards;
+        }
+
+        @keyframes loader-safety {
+            to {
+                visibility: hidden;
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .loader__background {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            --swirl-speed: 16s;
+            --swirl-opacity: 0.95;
+        }
+
+        .loader__shade {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+
+            pointer-events: none;
+
+            background: radial-gradient(
+                ellipse 52% 25% at center,
+                rgba(10, 10, 10, 0.92) 0%,
+                rgba(10, 10, 10, 0.6) 45%,
+                transparent 100%
+            );
+        }
+
+        .loader__content {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            padding-inline: 18px;
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .loader__word {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+
+            color: var(--text);
+
+            font-family: var(--font-heading);
+            font-size: clamp(70px, 22vw, 260px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.035em;
+
+            white-space: nowrap;
+            text-transform: none;
+        }
+
+        .loader__letter {
+            display: inline-block;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform-origin: 50% 100%;
+            backface-visibility: hidden;
+        }
+
+        .loader__letter:last-child {
+            margin-left: 0.015em;
+            color: var(--light-grey);
+        }
+
+
+        /* =====================================================
+           06. FIXED NAVIGATION
+        ===================================================== */
+
+        .nav {
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            right: 0;
+            left: 0;
+
+            width: 100%;
+            height: var(--nav-height);
+
+            background: transparent;
+
+            border-bottom: 1px solid transparent;
+
+            transition:
+                background-color 0.35s ease,
+                border-color 0.35s ease,
+                backdrop-filter 0.35s ease;
+        }
+
+        .nav.is-scrolled {
+            background: rgba(10, 10, 10, 0.82);
+            border-bottom-color: rgba(138, 138, 138, 0.15);
+
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+        }
+
+        .nav.is-open {
+            background: rgba(10, 10, 10, 0.98);
+            border-bottom-color: var(--border);
+        }
+
+        .nav__inner {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            height: 100%;
+            gap: 10px;
+        }
+
+        .nav__logo {
+            flex-shrink: 0;
+
+            color: var(--text);
+
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.055em;
+
+            white-space: nowrap;
+        }
+
+        .nav__right {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .nav__links {
+            display: none;
+            align-items: center;
+
+            gap: 34px;
+        }
+
+        .nav__link,
+        .nav__link:visited {
+            position: relative;
+
+            display: inline-block;
+
+            padding-block: 10px;
+
+            color: var(--light-grey);
+
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1;
+
+            transition: color 0.25s ease;
+        }
+
+        .nav__link::after {
+            content: "";
+
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+
+            width: 100%;
+            height: 1px;
+
+            background: var(--text);
+
+            transform: scaleX(0);
+            transform-origin: right;
+
+            transition: transform 0.4s var(--ease);
+        }
+
+        .nav__link:hover {
+            color: var(--text);
+        }
+
+        .nav__link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav__cta {
+            min-height: 40px;
+            padding-inline: 15px;
+
+            font-size: 11px;
+        }
+
+        .nav__toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            gap: 5px;
+
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid var(--border);
+            border-radius: 50%;
+        }
+
+        .nav__toggle span {
+            display: block;
+
+            width: 17px;
+            height: 1.5px;
+
+            background: var(--text);
+            border-radius: 10px;
+
+            transition: transform 0.35s var(--ease);
+        }
+
+        .nav__toggle[aria-expanded="true"] span:first-child {
+            transform: translateY(3.25px) rotate(45deg);
+        }
+
+        .nav__toggle[aria-expanded="true"] span:last-child {
+            transform: translateY(-3.25px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+
+            width: 100%;
+
+            max-height: calc(100vh - var(--nav-height));
+            max-height: calc(100dvh - var(--nav-height));
+
+            overflow-y: auto;
+            overscroll-behavior: contain;
+
+            padding: 24px var(--gutter) 34px;
+
+            background: rgba(10, 10, 10, 0.98);
+
+            border-bottom: 1px solid var(--border);
+
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+
+            visibility: hidden;
+            opacity: 0;
+
+            transform: translateY(-12px);
+
+            pointer-events: none;
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.4s var(--ease),
+                visibility 0.3s ease;
+        }
+
+        .nav.is-open .mobile-menu {
+            visibility: visible;
+            opacity: 1;
+
+            transform: translateY(0);
+
+            pointer-events: auto;
+        }
+
+        .mobile-menu__link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-block: 19px;
+
+            border-bottom: 1px solid var(--border);
+
+            font-family: var(--font-heading);
+            font-size: clamp(35px, 9vw, 55px);
+            font-weight: 400;
+            line-height: 1;
+
+            text-transform: uppercase;
+        }
+
+        .mobile-menu__link::after {
+            content: "↗";
+
+            color: var(--text-soft);
+
+            font-family: var(--font-body);
+            font-size: 23px;
+            font-weight: 300;
+        }
+
+
+        /* =====================================================
+           07. RESPONSIVE DISPLAY TYPOGRAPHY
+        ===================================================== */
+
+        .display-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            width: 100%;
+
+            color: var(--text);
+
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.02;
+            letter-spacing: -0.025em;
+
+            text-transform: uppercase;
+        }
+
+        .display-line {
+            display: block;
+            flex-shrink: 0;
+
+            width: max-content;
+            max-width: none;
+
+            white-space: nowrap;
+
+            transform-origin: left center;
+        }
+
+        .display-line + .display-line {
+            margin-top: 0.025em;
+        }
+
+
+        /* =====================================================
+           08. HERO SECTION
+        ===================================================== */
+
+        .hero {
+            position: relative;
+
+            padding-top: calc(var(--nav-height) + 42px);
+            padding-bottom: 72px;
+        }
+
+        .hero__inner {
+            position: relative;
+        }
+
+        .hero__heading {
+            position: relative;
+            z-index: 1;
+
+            width: 100%;
+
+            color: var(--text);
+
+            font-size: 17vw;
+            line-height: 1;
+            letter-spacing: -0.025em;
+
+            text-align: left;
+        }
+
+        .hero__line-mask {
+            display: block;
+
+            width: 100%;
+
+            overflow: hidden;
+
+            padding-block: 0.045em;
+            margin-block: -0.025em;
+        }
+
+        .hero__line {
+            display: block;
+
+            width: max-content;
+            max-width: none;
+
+            white-space: nowrap;
+
+            transform-origin: left center;
+        }
+
+        .hero__visual {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            height: clamp(320px, 96vw, 510px);
+
+            margin-top: 20px;
+
+            overflow: visible;
+        }
+
+        .hero__panel {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            --swirl-speed: 28s;
+            --swirl-opacity: 1;
+            --swirl-center-x: 50%;
+            --swirl-center-y: 48%;
+        }
+
+        .hero__panel::before {
+            background-blend-mode: screen;
+            opacity: 0.77;
+        }
+
+        .hero__panel::after {
+            background:
+                radial-gradient(
+                    ellipse 25% 50% at 50% 48%,
+                    rgba(10, 10, 10, 0.94) 0%,
+                    rgba(10, 10, 10, 0.65) 40%,
+                    transparent 100%
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(10, 10, 10, 0.4),
+                    transparent 40%,
+                    transparent 60%,
+                    rgba(10, 10, 10, 0.4)
+                ),
+
+                radial-gradient(
+                    ellipse at center,
+                    transparent 20%,
+                    rgba(10, 10, 10, 0.2) 65%,
+                    rgba(10, 10, 10, 0.6) 100%
+                );
+        }
+
+        .hero__shadow {
+            position: absolute;
+            z-index: 1;
+            bottom: 0;
+            left: 50%;
+
+            width: 82%;
+            height: 46%;
+
+            background: radial-gradient(
+                ellipse at bottom center,
+                rgba(10, 10, 10, 0.95),
+                transparent 70%
+            );
+
+            transform: translateX(-50%);
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           09. PORTRAIT
+        ===================================================== */
+
+        .hero__subject {
+            position: absolute;
+            z-index: 2;
+            right: 0;
+            bottom: 0;
+            left: 0;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            height: calc(100% + clamp(42px, 14vw, 95px));
+
+            overflow: hidden;
+
+            border-radius: 0 0 var(--radius) var(--radius);
+
+            pointer-events: none;
+        }
+
+        .hero__portrait,
+        .footer__portrait {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+            object-position: center bottom;
+
+            transform: translateX(-50%);
+
+            filter: grayscale(1);
+
+            opacity: 0;
+
+            transition: opacity 0.4s ease;
+        }
+
+        .has-photo .hero__portrait,
+        .has-photo .footer__portrait {
+            opacity: 1;
+        }
+
+        .has-photo .microphone {
+            display: none;
+        }
+
+
+        /* =====================================================
+           10. CSS STUDIO MICROPHONE
+        ===================================================== */
+
+        .microphone {
+            position: relative;
+
+            height: 96%;
+            aspect-ratio: 0.49;
+
+            flex-shrink: 0;
+
+            filter: drop-shadow(
+                0 20px 24px rgba(10, 10, 10, 0.65)
+            );
+
+            pointer-events: none;
+        }
+
+        .microphone__body {
+            position: absolute;
+            z-index: 3;
+            top: 0;
+            left: 17%;
+
+            width: 66%;
+            height: 62%;
+
+            overflow: hidden;
+
+            border: 2px solid var(--light-grey);
+            border-radius: 50% 50% 35% 35% / 24% 24% 14% 14%;
+
+            background: linear-gradient(
+                90deg,
+                #0a0a0a 0%,
+                #2a2a2a 15%,
+                #8a8a8a 35%,
+                #2a2a2a 65%,
+                #161616 85%,
+                #0a0a0a 100%
+            );
+
+            box-shadow:
+                inset 4px 0 12px rgba(245, 245, 245, 0.12),
+                inset -5px 0 12px rgba(10, 10, 10, 0.8);
+        }
+
+        .microphone__grille {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 65%;
+
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0,
+                    transparent 3px,
+                    rgba(10, 10, 10, 0.75) 3px,
+                    rgba(10, 10, 10, 0.75) 5px
+                ),
+
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0,
+                    transparent 3px,
+                    rgba(10, 10, 10, 0.5) 3px,
+                    rgba(10, 10, 10, 0.5) 4px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    #161616,
+                    #8a8a8a 25%,
+                    #d9d9d9 40%,
+                    #8a8a8a 60%,
+                    #2a2a2a 85%,
+                    #161616
+                );
+
+            border-bottom: 3px solid var(--light-grey);
+        }
+
+        .microphone__grille::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background: radial-gradient(
+                ellipse at 40% 15%,
+                rgba(245, 245, 245, 0.25),
+                transparent 60%
+            );
+        }
+
+        .microphone__band {
+            position: absolute;
+            top: 65%;
+            left: 0;
+
+            width: 100%;
+            height: 3.5%;
+
+            background: linear-gradient(
+                90deg,
+                #2a2a2a,
+                #f5f5f5 35%,
+                #8a8a8a 75%,
+                #161616
+            );
+
+            border-bottom: 1px solid var(--background);
+        }
+
+        .microphone__detail {
+            position: absolute;
+            top: 77%;
+            left: 50%;
+
+            width: 24%;
+            aspect-ratio: 1;
+
+            border-radius: 50%;
+            border: 1px solid var(--text-soft);
+
+            background: var(--card);
+
+            transform: translateX(-50%);
+
+            box-shadow:
+                inset 0 0 0 3px var(--border),
+                0 2px 5px rgba(10, 10, 10, 0.7);
+        }
+
+        .microphone__detail::before {
+            content: "";
+
+            position: absolute;
+            top: 12%;
+            left: 50%;
+
+            width: 2px;
+            height: 28%;
+
+            background: var(--light-grey);
+
+            transform: translateX(-50%);
+        }
+
+        .microphone__yoke {
+            position: absolute;
+            z-index: 2;
+            top: 37%;
+            left: 5%;
+
+            width: 90%;
+            height: 34%;
+
+            border: clamp(4px, 1vw, 12px) solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 48% 48%;
+
+            box-shadow:
+                -2px 2px 0 var(--text-soft),
+                2px 2px 0 var(--background);
+        }
+
+        .microphone__bolt {
+            position: absolute;
+            z-index: 4;
+            top: 36%;
+
+            width: 15%;
+            aspect-ratio: 1;
+
+            border: 1px solid var(--text-soft);
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle at 35% 30%,
+                #d9d9d9,
+                #8a8a8a 30%,
+                #2a2a2a 65%,
+                #0a0a0a
+            );
+        }
+
+        .microphone__bolt--left {
+            left: 2%;
+        }
+
+        .microphone__bolt--right {
+            right: 2%;
+        }
+
+        .microphone__stand {
+            position: absolute;
+            z-index: 1;
+            bottom: 0;
+            left: 43%;
+
+            width: 14%;
+            height: 32%;
+
+            background: linear-gradient(
+                90deg,
+                #0a0a0a,
+                #8a8a8a 30%,
+                #2a2a2a 60%,
+                #0a0a0a
+            );
+
+            border-inline: 1px solid var(--text-soft);
+        }
+
+        .microphone__stand::before {
+            content: "";
+
+            position: absolute;
+            top: 7%;
+            left: -35%;
+
+            width: 170%;
+            height: 21%;
+
+            border: 1px solid var(--border);
+            border-radius: 5px;
+
+            background: linear-gradient(
+                90deg,
+                #161616,
+                #8a8a8a,
+                #2a2a2a,
+                #0a0a0a
+            );
+        }
+
+
+        /* =====================================================
+           11. FLOATING DEMO CARD
+        ===================================================== */
+
+        .hero__demo,
+        .hero__demo:visited {
+            position: absolute;
+            z-index: 5;
+            right: 14px;
+            bottom: 22px;
+
+            display: inline-flex;
+            align-items: center;
+
+            gap: 10px;
+
+            max-width: calc(100% - 28px);
+
+            padding: 12px 15px 12px 12px;
+
+            background: var(--text);
+            color: var(--background);
+
+            border-radius: 15px;
+
+            box-shadow: 0 10px 35px rgba(10, 10, 10, 0.4);
+
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.035em;
+
+            white-space: nowrap;
+        }
+
+        .hero__demo-icon {
+            display: grid;
+            place-items: center;
+
+            width: 29px;
+            height: 29px;
+
+            flex-shrink: 0;
+
+            background: var(--background);
+            color: var(--text);
+
+            border-radius: 50%;
+
+            transition: transform 0.35s var(--ease);
+        }
+
+        .hero__demo-icon svg {
+            margin-left: 2px;
+        }
+
+        .hero__demo:hover .hero__demo-icon {
+            transform: scale(1.12);
+        }
+
+
+        /* =====================================================
+           12. HERO DESCRIPTION AND BUTTONS
+        ===================================================== */
+
+        .hero__footer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .hero__description {
+            max-width: 420px;
+
+            color: var(--text-soft);
+
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.65;
+            letter-spacing: -0.025em;
+        }
+
+        .hero__description strong {
+            display: block;
+
+            color: var(--text);
+
+            font-weight: 500;
+        }
+
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            max-width: 100%;
+        }
+
+        .hero__actions .btn {
+            padding-inline: 19px;
+        }
+
+
+        /* =====================================================
+           13. ABOUT SECTION
+        ===================================================== */
+
+        .about {
+            position: relative;
+
+            width: 100%;
+
+            padding-top: clamp(80px, 12vw, 210px);
+            padding-bottom: clamp(120px, 16vw, 280px);
+
+            overflow: hidden;
+            overflow: clip;
+
+            background: var(--background);
+        }
+
+        .about__heading-wrapper {
+            position: relative;
+
+            width: 100%;
+
+            transform-origin: center center;
+        }
+
+        .about__heading {
+            font-size: 9vw;
+        }
+
+        .about__content {
+            position: relative;
+
+            width: 100%;
+            max-width: 1150px;
+
+            margin-top: clamp(42px, 7vw, 120px);
+        }
+
+        .about__paragraph {
+            color: var(--text);
+
+            font-family: var(--font-body);
+            font-size: clamp(24px, 6.7vw, 36px);
+            font-weight: 500;
+            line-height: 1.38;
+            letter-spacing: -0.045em;
+
+            text-align: left;
+            text-wrap: pretty;
+        }
+
+        .about__word {
+            display: inline;
+            color: inherit;
+        }
+
+
+        /* =====================================================
+           14. READS SECTION
+        ===================================================== */
+
+        .reads {
+            position: relative;
+
+            width: 100%;
+
+            padding-top: clamp(30px, 5vw, 90px);
+            padding-bottom: clamp(110px, 15vw, 260px);
+
+            background: var(--background);
+        }
+
+        .reads__heading {
+            font-size: 15vw;
+        }
+
+        .reads__grid {
+            position: relative;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+
+            gap: 16px;
+
+            width: 100%;
+
+            margin-top: clamp(45px, 8vw, 130px);
+        }
+
+        .reads__item {
+            position: relative;
+            min-width: 0;
+        }
+
+
+        /* =====================================================
+           15. AUDIO PLAYER CARDS
+        ===================================================== */
+
+        .audio-card {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            width: 100%;
+            min-width: 0;
+            min-height: 255px;
+
+            padding: 24px;
+
+            overflow: hidden;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            transition:
+                transform 0.5s var(--ease),
+                border-color 0.35s ease,
+                box-shadow 0.5s ease;
+        }
+
+        .audio-card.is-playing {
+            border-color: var(--text-soft);
+        }
+
+        .audio-card__header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            gap: 5px;
+        }
+
+        .audio-card__title {
+            max-width: 100%;
+
+            color: var(--text);
+
+            font-family: var(--font-body);
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.055em;
+
+            text-transform: none;
+            overflow-wrap: anywhere;
+        }
+
+        .audio-card__style {
+            color: var(--text-soft);
+
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+        }
+
+        .audio-card__controls {
+            display: flex;
+            align-items: center;
+
+            gap: 18px;
+
+            width: 100%;
+
+            margin-top: 34px;
+        }
+
+        .audio-card__play {
+            position: relative;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+
+            width: 66px;
+            height: 66px;
+
+            background: var(--text);
+            color: var(--background);
+
+            border: 1px solid var(--text);
+            border-radius: 50%;
+
+            transition:
+                background-color 0.3s ease,
+                transform 0.4s var(--ease);
+        }
+
+        .audio-card__play:active {
+            transform: scale(0.93);
+        }
+
+        .audio-card__play svg {
+            position: absolute;
+
+            width: 25px;
+            height: 25px;
+
+            transition:
+                opacity 0.22s ease,
+                transform 0.35s var(--ease);
+        }
+
+        .audio-card__play-icon {
+            margin-left: 4px;
+
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .audio-card__pause-icon {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .audio-card.is-playing .audio-card__play-icon {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .audio-card.is-playing .audio-card__pause-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+
+        /* =====================================================
+           16. WAVEFORM AND SEEK CONTROL
+        ===================================================== */
+
+        .audio-card__timeline {
+            flex: 1;
+
+            width: 100%;
+            min-width: 0;
+        }
+
+        .audio-card__waveform {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            gap: 2px;
+
+            width: 100%;
+            height: 60px;
+
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .audio-card__bar {
+            display: block;
+
+            flex: 1 1 0;
+            min-width: 0;
+
+            height: var(--bar-height, 40%);
+
+            background: var(--text-soft);
+
+            border-radius: 100px;
+
+            opacity: 0.55;
+
+            pointer-events: none;
+
+            transition:
+                background-color 0.12s linear,
+                opacity 0.12s linear;
+        }
+
+        .audio-card__bar.is-played {
+            background: var(--text);
+            opacity: 1;
+        }
+
+        .audio-card__seek {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            margin: 0;
+            padding: 0;
+
+            background: transparent;
+
+            opacity: 0;
+
+            appearance: none;
+            -webkit-appearance: none;
+
+            cursor: pointer;
+        }
+
+        .audio-card__seek::-webkit-slider-thumb {
+            width: 1px;
+            height: 60px;
+
+            appearance: none;
+            -webkit-appearance: none;
+
+            background: transparent;
+        }
+
+        .audio-card__seek::-moz-range-thumb {
+            width: 1px;
+            height: 60px;
+
+            border: none;
+
+            background: transparent;
+        }
+
+        .audio-card__seek:disabled {
+            cursor: default;
+        }
+
+        .audio-card__waveform:has(
+            .audio-card__seek:focus-visible
+        ) {
+            outline: 1px solid var(--text-soft);
+            outline-offset: 5px;
+
+            border-radius: 5px;
+        }
+
+        .audio-card__times {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            width: 100%;
+
+            margin-top: 10px;
+
+            color: var(--text-soft);
+
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.015em;
+
+            font-variant-numeric: tabular-nums;
+        }
+
+        .audio-card__current {
+            color: var(--light-grey);
+        }
+
+        .audio-card__message {
+            margin-top: 14px;
+
+            color: var(--text-soft);
+
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .audio-card audio {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .reads__item:hover {
+                z-index: 10;
+            }
+
+            .audio-card:hover {
+                transform: translateY(-12px);
+
+                border-color: var(--text-soft);
+
+                box-shadow:
+                    0 24px 50px rgba(10, 10, 10, 0.7);
+            }
+
+            .audio-card__play:hover {
+                background: var(--light-grey);
+                border-color: var(--light-grey);
+
+                transform: scale(1.08);
+            }
+
+            .audio-card__play:active {
+                transform: scale(0.94);
+            }
+
+            .audio-card__waveform:hover .audio-card__bar {
+                opacity: 0.8;
+            }
+
+            .audio-card__waveform:hover .audio-card__bar.is-played {
+                opacity: 1;
+            }
+        }
+
+
+        /* =====================================================
+           17. SERVICES SECTION
+        ===================================================== */
+
+        .services {
+            position: relative;
+
+            width: 100%;
+
+            padding-top: clamp(45px, 6vw, 110px);
+            padding-bottom: clamp(110px, 15vw, 260px);
+
+            background: var(--background);
+        }
+
+        .services__heading {
+            font-size: 17vw;
+        }
+
+        .services__intro {
+            max-width: 600px;
+
+            margin-top: clamp(35px, 5vw, 80px);
+            margin-bottom: clamp(35px, 5vw, 75px);
+
+            color: var(--text-soft);
+
+            font-size: clamp(16px, 4.5vw, 21px);
+            font-weight: 400;
+            line-height: 1.55;
+            letter-spacing: -0.035em;
+
+            text-wrap: pretty;
+        }
+
+        .services__list {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            width: 100%;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .services__item {
+            position: relative;
+
+            width: 100%;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .service-row {
+            position: relative;
+            isolation: isolate;
+
+            display: grid;
+
+            grid-template-columns: minmax(0, 1fr) 30px;
+
+            grid-template-areas:
+                "title arrow"
+                "description arrow";
+
+            align-items: center;
+
+            column-gap: 16px;
+            row-gap: 9px;
+
+            width: 100%;
+
+            padding-block: 27px;
+        }
+
+        .service-row::before {
+            content: "";
+
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+
+            background: var(--card);
+
+            opacity: 0;
+
+            transform: scaleY(0.8);
+
+            transition:
+                opacity 0.35s ease,
+                transform 0.45s var(--ease);
+
+            pointer-events: none;
+        }
+
+        .service-row__title {
+            grid-area: title;
+
+            min-width: 0;
+
+            color: var(--light-grey);
+
+            font-family: var(--font-body);
+            font-size: clamp(21px, 5.8vw, 30px);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.055em;
+
+            text-transform: none;
+
+            transition:
+                color 0.3s ease,
+                transform 0.5s var(--ease);
+        }
+
+        .service-row__description {
+            grid-area: description;
+
+            max-width: 420px;
+
+            color: var(--text-soft);
+
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.55;
+            letter-spacing: -0.02em;
+
+            text-wrap: pretty;
+
+            transition:
+                color 0.35s ease,
+                transform 0.5s var(--ease);
+        }
+
+        .service-row__arrow {
+            grid-area: arrow;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            justify-self: end;
+
+            width: 30px;
+            height: 30px;
+
+            color: var(--text-soft);
+
+            transition:
+                color 0.3s ease,
+                transform 0.5s var(--ease);
+
+            pointer-events: none;
+        }
+
+        .service-row__arrow svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .service-row:hover::before {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+
+            .service-row:hover .service-row__title {
+                color: var(--text);
+                transform: translateX(12px);
+            }
+
+            .service-row:hover .service-row__description {
+                color: var(--light-grey);
+                transform: translateX(8px);
+            }
+
+            .service-row:hover .service-row__arrow {
+                color: var(--text);
+                transform: translate(4px, -6px) rotate(8deg);
+            }
+        }
+
+        .service-row:active::before,
+        .service-row:focus-visible::before,
+        .service-row.is-tapped::before {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        .service-row:active .service-row__title,
+        .service-row:focus-visible .service-row__title,
+        .service-row.is-tapped .service-row__title {
+            color: var(--text);
+            transform: translateX(7px);
+        }
+
+        .service-row:active .service-row__description,
+        .service-row:focus-visible .service-row__description,
+        .service-row.is-tapped .service-row__description {
+            color: var(--light-grey);
+            transform: translateX(7px);
+        }
+
+        .service-row:active .service-row__arrow,
+        .service-row:focus-visible .service-row__arrow,
+        .service-row.is-tapped .service-row__arrow {
+            color: var(--text);
+            transform: translate(3px, -5px) rotate(8deg);
+        }
+
+
+        /* =====================================================
+           18. CONTACT SECTION
+        ===================================================== */
+
+        .contact {
+            position: relative;
+
+            width: 100%;
+
+            padding-top: clamp(20px, 4vw, 75px);
+            padding-bottom: clamp(90px, 12vw, 210px);
+
+            background: var(--background);
+        }
+
+        .contact__panel {
+            position: relative;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            place-items: center;
+
+            width: 100%;
+            min-height: clamp(440px, 115vw, 650px);
+
+            padding: 75px 16px;
+
+            overflow: hidden;
+
+            background-color: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            --swirl-speed: 32s;
+            --swirl-opacity: 1;
+            --swirl-center-x: 50%;
+            --swirl-center-y: 48%;
+        }
+
+        .contact__panel::before {
+            inset: -40%;
+
+            background-blend-mode: screen;
+
+            opacity: 0.76;
+        }
+
+        .contact__panel::after {
+            background:
+                radial-gradient(
+                    ellipse 48% 46% at 50% 50%,
+                    rgba(10, 10, 10, 0.98) 0%,
+                    rgba(10, 10, 10, 0.9) 32%,
+                    rgba(10, 10, 10, 0.65) 58%,
+                    transparent 100%
+                ),
+
+                radial-gradient(
+                    ellipse at center,
+                    transparent 35%,
+                    rgba(10, 10, 10, 0.2) 70%,
+                    rgba(10, 10, 10, 0.6) 100%
+                );
+        }
+
+        .contact__overlay {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, 0.15),
+                rgba(10, 10, 10, 0.48) 45%,
+                rgba(10, 10, 10, 0.48) 65%,
+                rgba(10, 10, 10, 0.15)
+            );
+
+            pointer-events: none;
+        }
+
+        .contact__content {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            text-align: center;
+        }
+
+        .contact__heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            width: 100%;
+
+            color: var(--text);
+
+            font-family: var(--font-heading);
+            font-size: 7vw;
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .contact__heading-line {
+            display: block;
+            flex-shrink: 0;
+
+            width: max-content;
+            max-width: none;
+
+            white-space: nowrap;
+        }
+
+        .contact__heading-line + .contact__heading-line {
+            margin-top: 0.025em;
+        }
+
+        .contact__actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            gap: 22px;
+
+            margin-top: clamp(35px, 5vw, 80px);
+        }
+
+        .contact__email {
+            min-width: 155px;
+            min-height: 56px;
+
+            padding-inline: 30px;
+
+            gap: 16px;
+
+            font-size: 15px;
+        }
+
+        .contact__socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 28px;
+        }
+
+        .contact__social,
+        .contact__social:visited {
+            position: relative;
+
+            display: inline-flex;
+            align-items: center;
+
+            gap: 5px;
+
+            min-height: 44px;
+
+            color: var(--light-grey);
+
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.025em;
+
+            transition: color 0.3s ease;
+        }
+
+        .contact__social svg {
+            transition: transform 0.4s var(--ease);
+        }
+
+        .contact__social::after {
+            content: "";
+
+            position: absolute;
+            right: 0;
+            bottom: 7px;
+            left: 0;
+
+            height: 1px;
+
+            background: var(--text);
+
+            transform: scaleX(0);
+            transform-origin: right;
+
+            transition: transform 0.4s var(--ease);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .contact__social:hover {
+                color: var(--text);
+            }
+
+            .contact__social:hover::after {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+
+            .contact__social:hover svg,
+            .contact__email:hover svg {
+                transform: translate(3px, -3px);
+            }
+        }
+
+
+        /* =====================================================
+           19. FOOTER NAVIGATION
+        ===================================================== */
+
+        .footer {
+            position: relative;
+
+            width: 100%;
+
+            overflow: hidden;
+            overflow: clip;
+
+            background: var(--background);
+        }
+
+        .footer__top {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            gap: 35px;
+
+            padding-top: 42px;
+            padding-bottom: 55px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .footer__column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            gap: 19px;
+        }
+
+        .footer__column-title {
+            color: var(--text-soft);
+
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.015em;
+
+            text-transform: none;
+        }
+
+        .footer__links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            gap: 11px;
+        }
+
+        .footer__link,
+        .footer__link:visited {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 6px;
+
+            min-height: 28px;
+
+            color: var(--light-grey);
+
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: -0.025em;
+
+            transition:
+                color 0.3s ease,
+                transform 0.4s var(--ease);
+        }
+
+        .footer__link svg {
+            transition: transform 0.4s var(--ease);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .footer__link:hover {
+                color: var(--text);
+                transform: translateX(4px);
+            }
+
+            .footer__link:hover svg {
+                transform: translate(3px, -3px);
+            }
+        }
+
+        .footer__copyright {
+            padding-top: 23px;
+            padding-bottom: 15px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .footer__copyright p {
+            color: var(--text-soft);
+
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: -0.015em;
+        }
+
+
+        /* =====================================================
+           20. FOOTER WORDMARK AND PORTRAIT
+        ===================================================== */
+
+        .footer__visual {
+            position: relative;
+            isolation: isolate;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            width: 100%;
+
+            margin-top: clamp(85px, 14vw, 245px);
+
+            background: var(--background);
+        }
+
+        .footer__wordmark-wrapper {
+            position: relative;
+            z-index: 1;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            width: 100%;
+
+            overflow: hidden;
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .footer__wordmark {
+            display: block;
+            flex-shrink: 0;
+
+            width: max-content;
+            max-width: none;
+
+            color: var(--text);
+
+            font-family: var(--font-heading);
+            font-size: 28vw;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.025em;
+
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            transform-origin: center bottom;
+        }
+
+        @supports (
+            (background-clip: text) or
+            (-webkit-background-clip: text)
+        ) {
+            .footer__wordmark {
+                background: linear-gradient(
+                    180deg,
+                    #f5f5f5 0%,
+                    #f5f5f5 10%,
+                    #d9d9d9 30%,
+                    #8a8a8a 57%,
+                    #2a2a2a 86%,
+                    #161616 100%
+                );
+
+                -webkit-background-clip: text;
+                background-clip: text;
+
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+            }
+        }
+
+        .footer__subject {
+            position: absolute;
+            z-index: 2;
+            right: 0;
+            bottom: 0;
+            left: 0;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            width: 100%;
+            height: 145%;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            transform-origin: center bottom;
+        }
+
+        .footer__portrait {
+            width: 62%;
+        }
+
+        .footer__subject .microphone {
+            height: 96%;
+
+            filter: drop-shadow(
+                0 12px 18px rgba(10, 10, 10, 0.65)
+            );
+        }
+
+
+        /* =====================================================
+           21. SMALL PHONES
+        ===================================================== */
+
+        @media (max-width: 360px) {
+            :root {
+                --gutter: 14px;
+                --nav-height: 68px;
+            }
+
+            .nav__inner,
+            .nav__right {
+                gap: 8px;
+            }
+
+            .nav__logo {
+                font-size: 13px;
+            }
+
+            .nav__cta {
+                min-height: 38px;
+                padding-inline: 12px;
+
+                font-size: 10px;
+            }
+
+            .nav__toggle {
+                width: 38px;
+                height: 38px;
+            }
+
+            .hero__actions .btn {
+                padding-inline: 15px;
+
+                font-size: 12px;
+            }
+
+            .audio-card {
+                min-height: 235px;
+                padding: 20px;
+            }
+
+            .audio-card__title {
+                font-size: 19px;
+            }
+
+            .audio-card__controls {
+                gap: 14px;
+            }
+
+            .audio-card__play {
+                width: 56px;
+                height: 56px;
+            }
+
+            .audio-card__waveform {
+                gap: 1.5px;
+            }
+
+            .contact__panel {
+                padding-inline: 12px;
+            }
+        }
+
+        @media (max-width: 300px) {
+            .nav__cta {
+                display: none;
+            }
+
+            .hero__actions {
+                width: 100%;
+            }
+
+            .hero__actions .btn {
+                width: 100%;
+            }
+
+            .audio-card__controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer__top {
+                gap: 15px;
+            }
+        }
+
+
+        /* =====================================================
+           22. TABLET
+        ===================================================== */
+
+        @media (min-width: 640px) {
+            :root {
+                --nav-height: 84px;
+            }
+
+            .nav__logo {
+                font-size: 17px;
+            }
+
+            .nav__cta {
+                min-height: 43px;
+                padding-inline: 20px;
+
+                font-size: 12px;
+            }
+
+            .loader__word {
+                font-size: clamp(125px, 17vw, 250px);
+            }
+
+            .hero {
+                padding-top: calc(var(--nav-height) + 52px);
+                padding-bottom: 95px;
+            }
+
+            .hero__visual {
+                height: clamp(390px, 62vw, 550px);
+                margin-top: 28px;
+            }
+
+            .hero__subject {
+                height: calc(100% + clamp(70px, 13vw, 130px));
+            }
+
+            .hero__demo {
+                right: 7%;
+                bottom: 22%;
+
+                gap: 13px;
+
+                padding: 15px 22px 15px 15px;
+
+                border-radius: 18px;
+
+                font-size: 14px;
+            }
+
+            .hero__demo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hero__footer {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+
+                gap: 22px;
+
+                margin-top: 32px;
+            }
+
+            .hero__actions {
+                flex-wrap: nowrap;
+                flex-shrink: 0;
+            }
+
+            .about {
+                padding-top: clamp(100px, 13vw, 170px);
+            }
+
+            .about__content {
+                width: 92%;
+                margin-top: clamp(60px, 8vw, 110px);
+            }
+
+            .about__paragraph {
+                font-size: clamp(32px, 5vw, 46px);
+            }
+
+            .contact__panel {
+                min-height: clamp(520px, 75vw, 700px);
+                padding: 95px 38px;
+            }
+
+            .contact__content {
+                width: 95%;
+            }
+
+            .contact__heading {
+                line-height: 1;
+            }
+
+            .contact__actions {
+                flex-direction: row;
+
+                gap: 38px;
+            }
+
+            .contact__email {
+                min-width: 170px;
+                min-height: 60px;
+
+                font-size: 16px;
+            }
+
+            .contact__social {
+                font-size: 15px;
+            }
+
+            .contact__socials {
+                gap: 30px;
+            }
+
+            .footer__top {
+                grid-template-columns: 180px 180px;
+
+                gap: 55px;
+
+                padding-top: 55px;
+                padding-bottom: 70px;
+            }
+
+            .footer__column {
+                gap: 24px;
+            }
+
+            .footer__column-title {
+                font-size: 13px;
+            }
+
+            .footer__link {
+                font-size: 16px;
+            }
+
+            .footer__copyright p {
+                font-size: 12px;
+            }
+
+            .footer__subject {
+                height: 142%;
+            }
+
+            .footer__portrait {
+                width: 55%;
+            }
+        }
+
+
+        /* =====================================================
+           23. TABLET AUDIO AND SERVICES
+        ===================================================== */
+
+        @media (min-width: 700px) {
+            .reads__grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+
+                gap: 20px;
+            }
+
+            .reads__item:nth-child(even) {
+                margin-top: 30px;
+            }
+
+            .audio-card {
+                min-height: 300px;
+                padding: 26px;
+            }
+
+            .audio-card__title {
+                font-size: 23px;
+            }
+
+            .audio-card__play {
+                width: 72px;
+                height: 72px;
+            }
+
+            .audio-card__waveform {
+                height: 65px;
+            }
+
+            .services__intro {
+                font-size: 19px;
+            }
+
+            .service-row {
+                grid-template-columns:
+                    minmax(0, 1fr)
+                    minmax(0, 1fr)
+                    36px;
+
+                grid-template-areas:
+                    "title description arrow";
+
+                column-gap: 32px;
+
+                padding-block: 35px;
+            }
+
+            .service-row__title {
+                font-size: clamp(24px, 3.3vw, 32px);
+            }
+
+            .service-row__description {
+                max-width: none;
+
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .service-row__arrow {
+                width: 36px;
+                height: 36px;
+
+                margin-right: 6px;
+            }
+
+            .service-row__arrow svg {
+                width: 27px;
+                height: 27px;
+            }
+        }
+
+
+        /* =====================================================
+           24. DESKTOP
+        ===================================================== */
+
+        @media (min-width: 900px) {
+            :root {
+                --nav-height: 92px;
+            }
+
+            body {
+                font-size: 15px;
+            }
+
+            .nav__links {
+                display: flex;
+            }
+
+            .nav__right {
+                gap: 40px;
+            }
+
+            .nav__toggle,
+            .mobile-menu {
+                display: none;
+            }
+
+            .nav__logo {
+                font-size: 18px;
+            }
+
+            .nav__cta {
+                min-height: 45px;
+                padding-inline: 23px;
+
+                font-size: 13px;
+            }
+
+            .loader__shade {
+                background: radial-gradient(
+                    ellipse 38% 28% at center,
+                    rgba(10, 10, 10, 0.9),
+                    rgba(10, 10, 10, 0.5) 48%,
+                    transparent 100%
+                );
+            }
+
+            .hero {
+                padding-top: calc(var(--nav-height) + 48px);
+                padding-bottom: 120px;
+            }
+
+            .hero__visual {
+                height: clamp(430px, 44vw, 720px);
+                margin-top: 36px;
+            }
+
+            .hero__subject {
+                height: calc(100% + clamp(105px, 12vw, 200px));
+            }
+
+            .hero__portrait {
+                width: 85%;
+            }
+
+            .hero__demo {
+                right: 12%;
+                bottom: 30%;
+
+                padding: 17px 25px 17px 17px;
+
+                border-radius: 20px;
+
+                font-size: 15px;
+            }
+
+            .hero__demo-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero__footer {
+                margin-top: 36px;
+            }
+
+            .hero__description {
+                max-width: 460px;
+
+                font-size: 17px;
+                line-height: 1.6;
+            }
+
+            .hero__actions {
+                gap: 14px;
+            }
+
+            .hero__actions .btn {
+                min-height: 56px;
+                padding-inline: 29px;
+
+                font-size: 14px;
+            }
+
+            .display-heading {
+                line-height: 1;
+            }
+
+            .about__content {
+                width: 84%;
+                margin-top: clamp(75px, 8vw, 140px);
+            }
+
+            .about__paragraph {
+                font-size: clamp(38px, 4.1vw, 68px);
+                line-height: 1.32;
+                letter-spacing: -0.05em;
+            }
+        }
+
+
+        /* =====================================================
+           25. DESKTOP SERVICES AND CONTACT
+        ===================================================== */
+
+        @media (min-width: 1000px) {
+            .services__intro {
+                font-size: 21px;
+            }
+
+            .service-row {
+                grid-template-columns:
+                    minmax(0, 1.05fr)
+                    minmax(0, 1fr)
+                    48px;
+
+                column-gap: 40px;
+
+                min-height: 118px;
+
+                padding-block: 40px;
+            }
+
+            .service-row__title {
+                font-size: clamp(27px, 2.7vw, 46px);
+                line-height: 1.18;
+            }
+
+            .service-row__description {
+                font-size: clamp(13px, 1.05vw, 17px);
+            }
+
+            .service-row__arrow {
+                width: 44px;
+                height: 44px;
+
+                margin-right: 10px;
+            }
+
+            .service-row__arrow svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .contact__panel {
+                min-height: clamp(590px, 55vw, 890px);
+                padding: 120px 65px;
+            }
+
+            .contact__content {
+                width: 94%;
+            }
+
+            .contact__actions {
+                gap: 50px;
+            }
+
+            .contact__email {
+                min-width: 185px;
+                min-height: 66px;
+
+                padding-inline: 36px;
+
+                font-size: 17px;
+            }
+
+            .contact__social {
+                font-size: 16px;
+            }
+
+            .contact__socials {
+                gap: 38px;
+            }
+
+            .footer__top {
+                grid-template-columns: 200px 200px;
+
+                gap: 80px;
+
+                padding-top: 70px;
+                padding-bottom: 90px;
+            }
+
+            .footer__column-title {
+                font-size: 14px;
+            }
+
+            .footer__links {
+                gap: 15px;
+            }
+
+            .footer__link {
+                font-size: 17px;
+            }
+
+            .footer__copyright {
+                padding-top: 27px;
+            }
+
+            .footer__copyright p {
+                font-size: 13px;
+            }
+
+            .footer__subject {
+                height: 138%;
+            }
+
+            .footer__portrait {
+                width: 48%;
+            }
+        }
+
+
+        /* =====================================================
+           26. STAGGERED DESKTOP AUDIO CARDS
+        ===================================================== */
+
+        @media (min-width: 1050px) {
+            .reads__grid {
+                --card-overlap: clamp(10px, 1vw, 18px);
+
+                display: flex;
+                align-items: flex-start;
+
+                gap: 0;
+
+                margin-top: clamp(90px, 9vw, 155px);
+            }
+
+            .reads__item {
+                flex: 1 1 0;
+
+                min-width: 0;
+            }
+
+            .reads__item + .reads__item {
+                margin-left: calc(var(--card-overlap) * -1);
+            }
+
+            .reads__item:nth-child(1) {
+                margin-top: 65px;
+            }
+
+            .reads__item:nth-child(2) {
+                margin-top: 0;
+            }
+
+            .reads__item:nth-child(3) {
+                margin-top: 95px;
+            }
+
+            .reads__item:nth-child(4) {
+                margin-top: 25px;
+            }
+
+            .reads__item:nth-child(5) {
+                margin-top: 80px;
+            }
+
+            .reads__item:nth-child(1) .audio-card {
+                min-height: 355px;
+            }
+
+            .reads__item:nth-child(2) .audio-card {
+                min-height: 395px;
+            }
+
+            .reads__item:nth-child(3) .audio-card {
+                min-height: 345px;
+            }
+
+            .reads__item:nth-child(4) .audio-card {
+                min-height: 410px;
+            }
+
+            .reads__item:nth-child(5) .audio-card {
+                min-height: 365px;
+            }
+
+            .reads__item:has(.audio-card.is-playing) {
+                z-index: 5;
+            }
+
+            .reads__item:hover,
+            .reads__item:focus-within {
+                z-index: 10;
+            }
+
+            .audio-card {
+                padding: clamp(20px, 1.8vw, 32px);
+            }
+
+            .audio-card__title {
+                font-size: clamp(18px, 1.55vw, 27px);
+                line-height: 1.22;
+            }
+
+            .audio-card__style {
+                font-size: clamp(11px, 0.95vw, 14px);
+            }
+
+            .audio-card__controls {
+                flex: 1;
+
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: space-between;
+
+                gap: 34px;
+
+                margin-top: 35px;
+            }
+
+            .audio-card__play {
+                width: clamp(68px, 6.3vw, 100px);
+                height: clamp(68px, 6.3vw, 100px);
+            }
+
+            .audio-card__play svg {
+                width: 32%;
+                height: 32%;
+            }
+
+            .audio-card__timeline {
+                flex: none;
+            }
+
+            .audio-card__waveform {
+                height: 65px;
+                gap: 1.8px;
+            }
+
+            .audio-card__times {
+                margin-top: 13px;
+                font-size: 12px;
+            }
+        }
+
+
+        /* =====================================================
+           27. LARGE DESKTOPS
+        ===================================================== */
+
+        @media (min-width: 1200px) {
+            .nav__links {
+                gap: 42px;
+            }
+
+            .nav__right {
+                gap: 50px;
+            }
+
+            .nav__link {
+                font-size: 14px;
+            }
+
+            .hero__visual {
+                margin-top: 42px;
+            }
+
+            .hero__demo {
+                right: 15%;
+            }
+
+            .hero__description {
+                font-size: 18px;
+            }
+
+            .about {
+                padding-top: clamp(140px, 12vw, 220px);
+                padding-bottom: clamp(160px, 15vw, 280px);
+            }
+
+            .about__content {
+                width: 82%;
+            }
+
+            .loader__word {
+                font-size: clamp(180px, 15vw, 280px);
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .reads__item:nth-child(1) .audio-card {
+                min-height: 395px;
+            }
+
+            .reads__item:nth-child(2) .audio-card {
+                min-height: 445px;
+            }
+
+            .reads__item:nth-child(3) .audio-card {
+                min-height: 375px;
+            }
+
+            .reads__item:nth-child(4) .audio-card {
+                min-height: 455px;
+            }
+
+            .reads__item:nth-child(5) .audio-card {
+                min-height: 405px;
+            }
+
+            .audio-card__waveform {
+                height: 75px;
+                gap: 2.5px;
+            }
+
+            .services__intro {
+                font-size: 23px;
+            }
+
+            .service-row {
+                min-height: 145px;
+
+                column-gap: 55px;
+
+                padding-block: 48px;
+            }
+
+            .service-row__arrow svg {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        @media (min-width: 1500px) {
+            .contact__panel {
+                padding: 145px 80px;
+            }
+
+            .contact__actions {
+                gap: 60px;
+            }
+
+            .contact__email {
+                min-width: 200px;
+                min-height: 72px;
+            }
+
+            .footer__top {
+                grid-template-columns: 220px 220px;
+
+                gap: 100px;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            .loader__word {
+                font-size: 30vh;
+            }
+        }
+
+
+        /* =====================================================
+           28. REDUCED MOTION
+        ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .loader {
+                display: none !important;
+            }
+
+            .swirl::before {
+                transform: scale(1.08);
+            }
+
+            .btn:hover,
+            .btn:active,
+            .btn:hover svg,
+            .audio-card:hover,
+            .audio-card__play:hover,
+            .audio-card__play:active,
+            .hero__demo:hover .hero__demo-icon,
+            .service-row .service-row__title,
+            .service-row .service-row__description,
+            .service-row .service-row__arrow,
+            .contact__social:hover svg,
+            .footer__link:hover,
+            .footer__link:hover svg {
+                transform: none !important;
+            }
+
+            .about__word {
+                color: var(--text) !important;
+            }
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .loader {
+                display: none !important;
+            }
+
+            .nav__toggle {
+                display: none;
+            }
+
+            .hero__line,
+            .display-line,
+            .contact__heading-line {
+                width: auto;
+                max-width: 100%;
+                white-space: normal;
+            }
+
+            .hero__heading {
+                font-size: 15vw;
+            }
+
+            .about__heading {
+                font-size: 8vw;
+            }
+
+            .reads__heading,
+            .services__heading {
+                font-size: 12vw;
+            }
+
+            .contact__heading {
+                font-size: 6vw;
+            }
+
+            .footer__wordmark {
+                font-size: 21vw;
+            }
+        </style>
+    </noscript>
+</head>
+
+<body id="top">
+
+    <a class="skip-link" href="#main">
+        Skip to content
+    </a>
+
+
+    <!-- =====================================================
+         SVG FILTERS AND REUSABLE ICONS
+    ====================================================== -->
+
+    <svg
+        class="svg-filters"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <defs>
+            <filter
+                id="swirl-distortion"
+                x="-15%"
+                y="-15%"
+                width="130%"
+                height="130%"
+                color-interpolation-filters="sRGB"
+            >
+                <feTurbulence
+                    id="swirl-noise"
+                    type="fractalNoise"
+                    baseFrequency="0.003 0.0035"
+                    numOctaves="2"
+                    seed="12"
+                    result="noise"
+                />
+
+                <feDisplacementMap
+                    id="swirl-displacement"
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="120"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                />
+            </filter>
+
+            <symbol id="icon-arrow" viewBox="0 0 24 24">
+                <path
+                    d="M6 18L18 6M6 6H18V18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+
+            <symbol id="icon-play" viewBox="0 0 24 24">
+                <path
+                    d="M6 3.5L20 12L6 20.5V3.5Z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                />
+            </symbol>
+
+            <symbol id="icon-pause" viewBox="0 0 24 24">
+                <rect
+                    x="5"
+                    y="4"
+                    width="5"
+                    height="16"
+                    rx="1"
+                    fill="currentColor"
+                />
+
+                <rect
+                    x="14"
+                    y="4"
+                    width="5"
+                    height="16"
+                    rx="1"
+                    fill="currentColor"
+                />
+            </symbol>
+        </defs>
+    </svg>
+
+
+    <!-- =====================================================
+         LOADING SCREEN
+    ====================================================== -->
+
+    <div
+        class="loader"
+        id="loader"
+        role="status"
+        aria-label="Listen. Loading Charles Clement's portfolio."
+    >
+        <div
+            class="loader__background swirl"
+            aria-hidden="true"
+        ></div>
+
+        <div
+            class="loader__shade"
+            aria-hidden="true"
+        ></div>
+
+        <div class="loader__content">
+            <div class="loader__word" aria-hidden="true">
+                <span class="loader__letter">L</span>
+                <span class="loader__letter">i</span>
+                <span class="loader__letter">s</span>
+                <span class="loader__letter">t</span>
+                <span class="loader__letter">e</span>
+                <span class="loader__letter">n</span>
+                <span class="loader__letter">.</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         FIXED NAVIGATION
+    ====================================================== -->
+
+    <header class="nav" id="nav">
+        <div class="nav__inner container">
+
+            <a
+                href="#top"
+                class="nav__logo"
+                aria-label="Charles Clement — Home"
+            >
+                Charles Clement
+            </a>
+
+            <div class="nav__right">
+
+                <nav
+                    class="nav__links"
+                    aria-label="Main navigation"
+                >
+                    <a href="#reads" class="nav__link">
+                        Reads
+                    </a>
+
+                    <a href="#about" class="nav__link">
+                        About
+                    </a>
+
+                    <a href="#services" class="nav__link">
+                        Services
+                    </a>
+
+                    <a href="#contact" class="nav__link">
+                        Contact
+                    </a>
+                </nav>
+
+                <a
+                    href="#contact"
+                    class="btn btn--primary nav__cta"
+                >
+                    Book a read
+                </a>
+
+                <button
+                    type="button"
+                    class="nav__toggle"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+        </div>
+
+        <nav
+            class="mobile-menu"
+            id="mobileMenu"
+            aria-label="Mobile navigation"
+            aria-hidden="true"
+            inert
+        >
+            <a href="#reads" class="mobile-menu__link">
+                Reads
+            </a>
+
+            <a href="#about" class="mobile-menu__link">
+                About
+            </a>
+
+            <a href="#services" class="mobile-menu__link">
+                Services
+            </a>
+
+            <a href="#contact" class="mobile-menu__link">
+                Contact
+            </a>
+        </nav>
+    </header>
+
+
+    <!-- =====================================================
+         MAIN WEBSITE
+    ====================================================== -->
+
+    <main class="site-main" id="main">
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section
+            class="hero"
+            id="hero"
+            aria-labelledby="heroTitle"
+        >
+            <div class="hero__inner container">
+
+                <h1
+                    class="hero__heading"
+                    id="heroTitle"
+                    aria-label="Hear the difference."
+                >
+                    <span
+                        class="hero__line-mask"
+                        aria-hidden="true"
+                    >
+                        <span class="hero__line">HEAR THE</span>
+                    </span>
+
+                    <span
+                        class="hero__line-mask"
+                        aria-hidden="true"
+                    >
+                        <span class="hero__line">DIFFERENCE.</span>
+                    </span>
+                </h1>
+
+                <div class="hero__visual">
+
+                    <div
+                        class="hero__panel swirl"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="hero__shadow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="hero__subject"
+                        id="heroSubject"
+                    >
+                        <img
+                            class="hero__portrait"
+                            id="heroPortrait"
+                            src="me.png"
+                            alt="Charles Clement, freelance voice-over artist"
+                            fetchpriority="high"
+                            decoding="async"
+                        >
+
+                        <!-- CSS microphone if me.png is unavailable -->
+
+                        <div
+                            class="microphone"
+                            aria-hidden="true"
+                        >
+                            <div class="microphone__body">
+                                <div class="microphone__grille"></div>
+                                <div class="microphone__band"></div>
+                                <div class="microphone__detail"></div>
+                            </div>
+
+                            <div class="microphone__yoke"></div>
+
+                            <div
+                                class="microphone__bolt microphone__bolt--left"
+                            ></div>
+
+                            <div
+                                class="microphone__bolt microphone__bolt--right"
+                            ></div>
+
+                            <div class="microphone__stand"></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating demo card -->
+
+                    <a
+                        href="#reads"
+                        class="hero__demo"
+                        aria-label="Explore five demo reads"
+                    >
+                        <span class="hero__demo-icon">
+                            <svg
+                                width="13"
+                                height="13"
+                                aria-hidden="true"
+                            >
+                                <use href="#icon-play"></use>
+                            </svg>
+                        </span>
+
+                        <span>5 demo reads</span>
+                    </a>
+
+                </div>
+
+                <div class="hero__footer">
+
+                    <p class="hero__description">
+                        <strong>Freelance Voice-Over Artist.</strong>
+                        Warm, clear, ready to record.
+                    </p>
+
+                    <div class="hero__actions">
+
+                        <a
+                            href="#reads"
+                            class="btn btn--primary"
+                        >
+                            <svg
+                                width="14"
+                                height="14"
+                                aria-hidden="true"
+                            >
+                                <use href="#icon-play"></use>
+                            </svg>
+
+                            Hear my reads
+                        </a>
+
+                        <a
+                            href="#contact"
+                            class="btn btn--outline"
+                        >
+                            Book a read
+
+                            <svg
+                                width="17"
+                                height="17"
+                                aria-hidden="true"
+                            >
+                                <use href="#icon-arrow"></use>
+                            </svg>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =================================================
+             ABOUT
+        ================================================== -->
+
+        <section
+            class="about"
+            id="about"
+            aria-labelledby="aboutTitle"
+        >
+            <div class="about__inner container">
+
+                <div class="about__heading-wrapper">
+
+                    <h2
+                        class="about__heading display-heading"
+                        id="aboutTitle"
+                    >
+                        <span class="display-line">
+                            BEHIND EVERY BRAND
+                        </span>
+
+                        <span class="display-line">
+                            IS A BOLD VOICE.
+                        </span>
+                    </h2>
+
+                </div>
+
+                <div class="about__content">
+                    <p
+                        class="about__paragraph"
+                        id="aboutParagraph"
+                    >
+                        I'm Charles, a freelance voice-over artist. I read
+                        scripts for ads, explainers, social content and
+                        narration. I also work in digital marketing, so I
+                        understand what a brand is actually trying to say,
+                        not just how to read the words.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =================================================
+             READS
+        ================================================== -->
+
+        <section
+            class="reads"
+            id="reads"
+            aria-labelledby="readsTitle"
+        >
+            <div class="reads__inner container">
+
+                <h2
+                    class="reads__heading display-heading"
+                    id="readsTitle"
+                >
+                    <span class="display-line">
+                        LISTEN
+                    </span>
+
+                    <span class="display-line">
+                        TO MY WORK.
+                    </span>
+                </h2>
+
+                <!-- Generated from the tracks array -->
+
+                <div
+                    class="reads__grid"
+                    id="readsGrid"
+                    aria-label="Voice-over demo recordings"
+                ></div>
+
+                <noscript>
+                    <p>
+                        Enable JavaScript to use the interactive audio players.
+                    </p>
+                </noscript>
+
+            </div>
+        </section>
+
+
+        <!-- =================================================
+             SERVICES
+        ================================================== -->
+
+        <section
+            class="services"
+            id="services"
+            aria-labelledby="servicesTitle"
+        >
+            <div class="services__inner container">
+
+                <h2
+                    class="services__heading display-heading"
+                    id="servicesTitle"
+                >
+                    <span class="display-line">
+                        WHAT I
+                    </span>
+
+                    <span class="display-line">
+                        CAN VOICE.
+                    </span>
+                </h2>
+
+                <p class="services__intro">
+                    Clean audio, fast turnaround, revisions included.
+                </p>
+
+                <ul class="services__list">
+
+                    <li class="services__item">
+                        <a href="#contact" class="service-row">
+
+                            <h3 class="service-row__title">
+                                Commercials
+                            </h3>
+
+                            <p class="service-row__description">
+                                Confident, memorable reads for radio, TV and digital ads.
+                            </p>
+
+                            <span
+                                class="service-row__arrow"
+                                aria-hidden="true"
+                            >
+                                <svg width="32" height="32">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="services__item">
+                        <a href="#contact" class="service-row">
+
+                            <h3 class="service-row__title">
+                                Explainer videos
+                            </h3>
+
+                            <p class="service-row__description">
+                                Clear, conversational delivery that makes ideas easy to follow.
+                            </p>
+
+                            <span
+                                class="service-row__arrow"
+                                aria-hidden="true"
+                            >
+                                <svg width="32" height="32">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="services__item">
+                        <a href="#contact" class="service-row">
+
+                            <h3 class="service-row__title">
+                                Social media ads
+                            </h3>
+
+                            <p class="service-row__description">
+                                Punchy, natural reads that get straight to the point.
+                            </p>
+
+                            <span
+                                class="service-row__arrow"
+                                aria-hidden="true"
+                            >
+                                <svg width="32" height="32">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="services__item">
+                        <a href="#contact" class="service-row">
+
+                            <h3 class="service-row__title">
+                                Narration and audiobooks
+                            </h3>
+
+                            <p class="service-row__description">
+                                Warm, measured storytelling that draws listeners in.
+                            </p>
+
+                            <span
+                                class="service-row__arrow"
+                                aria-hidden="true"
+                            >
+                                <svg width="32" height="32">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li class="services__item">
+                        <a href="#contact" class="service-row">
+
+                            <h3 class="service-row__title">
+                                Brand and character voices
+                            </h3>
+
+                            <p class="service-row__description">
+                                Distinctive voices shaped around your brand or character.
+                            </p>
+
+                            <span
+                                class="service-row__arrow"
+                                aria-hidden="true"
+                            >
+                                <svg width="32" height="32">
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- =================================================
+             CONTACT
+        ================================================== -->
+
+        <section
+            class="contact"
+            id="contact"
+            aria-labelledby="contactTitle"
+        >
+            <div class="contact__inner container">
+
+                <div class="contact__panel swirl">
+
+                    <div
+                        class="contact__overlay"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div class="contact__content">
+
+                        <h2
+                            class="contact__heading"
+                            id="contactTitle"
+                        >
+                            <span class="contact__heading-line">
+                                LET'S MAKE
+                            </span>
+
+                            <span class="contact__heading-line">
+                                YOUR BRAND
+                            </span>
+
+                            <span class="contact__heading-line">
+                                SOUND LIKE SOMETHING.
+                            </span>
+                        </h2>
+
+                        <div class="contact__actions">
+
+                            <a
+                                href="mailto:hello@example.com"
+                                class="btn btn--primary contact__email"
+                            >
+                                Email me
+
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </a>
+
+                            <div class="contact__socials">
+
+                                <a href="#" class="contact__social">
+                                    Instagram
+
+                                    <svg
+                                        width="15"
+                                        height="15"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-arrow"></use>
+                                    </svg>
+                                </a>
+
+                                <a href="#" class="contact__social">
+                                    X
+
+                                    <svg
+                                        width="15"
+                                        height="15"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-arrow"></use>
+                                    </svg>
+                                </a>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer" id="footer">
+
+        <div class="footer__inner container">
+
+            <div class="footer__top">
+
+                <nav
+                    class="footer__column"
+                    aria-label="Footer quick navigation"
+                >
+                    <h2 class="footer__column-title">
+                        Quick nav
+                    </h2>
+
+                    <ul class="footer__links">
+                        <li>
+                            <a href="#reads" class="footer__link">
+                                Reads
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#about" class="footer__link">
+                                About
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#services" class="footer__link">
+                                Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact" class="footer__link">
+                                Contact
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <nav
+                    class="footer__column"
+                    aria-label="Social links"
+                >
+                    <h2 class="footer__column-title">
+                        Social
+                    </h2>
+
+                    <ul class="footer__links">
+                        <li>
+                            <a href="#" class="footer__link">
+                                Instagram
+
+                                <svg
+                                    width="14"
+                                    height="14"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="footer__link">
+                                X
+
+                                <svg
+                                    width="14"
+                                    height="14"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#icon-arrow"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="footer__copyright">
+                <p>© 2026 Charles Clement. All rights reserved.</p>
+            </div>
+
+        </div>
+
+        <div class="footer__visual">
+
+            <div class="footer__wordmark-wrapper">
+                <p class="footer__wordmark">
+                    CHARLES
+                </p>
+            </div>
+
+            <div
+                class="footer__subject"
+                id="footerSubject"
+                aria-hidden="true"
+            >
+                <img
+                    class="footer__portrait"
+                    id="footerPortrait"
+                    src="me.png"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                >
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         GSAP and ScrollTrigger are loaded from cdnjs below.
+         All site-specific JavaScript is contained in this file.
+    ====================================================== -->
+
+    <script>
+        /* =====================================================
+           01. AUDIO TRACKS
+
+           Edit filenames, titles and styles here only.
+
+           The real duration is read from each MP3's metadata.
+           The length field is the initial fallback display.
+        ===================================================== */
+
+        const tracks = [
+            {
+                file: "read-01.mp3",
+                title: "Commercial read",
+                style: "Warm & confident",
+                length: "--:--"
+            },
+            {
+                file: "read-02.mp3",
+                title: "Explainer read",
+                style: "Clear & conversational",
+                length: "--:--"
+            },
+            {
+                file: "read-03.mp3",
+                title: "Social ad read",
+                style: "Energetic & engaging",
+                length: "--:--"
+            },
+            {
+                file: "read-04.mp3",
+                title: "Narration read",
+                style: "Calm & immersive",
+                length: "--:--"
+            },
+            {
+                file: "read-05.mp3",
+                title: "Character read",
+                style: "Expressive & playful",
+                length: "--:--"
+            }
+        ];
+
+
+        /* =====================================================
+           02. GLOBAL SETUP
+        ===================================================== */
+
+        const $ = (selector, root = document) =>
+            root.querySelector(selector);
+
+        const $$ = (selector, root = document) =>
+            Array.from(root.querySelectorAll(selector));
+
+        const motionPreference = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        const loader = $("#loader");
+        const loaderBackground = $(".loader__background");
+        const loaderWord = $(".loader__word");
+        const loaderLetters = $$(".loader__letter");
+
+        const nav = $("#nav");
+        const menuToggle = $("#menuToggle");
+        const mobileMenu = $("#mobileMenu");
+
+        const heroSubject = $("#heroSubject");
+        const footerSubject = $("#footerSubject");
+
+        const readsGrid = $("#readsGrid");
+
+        let loadingFinished = false;
+        let loaderTimeline = null;
+        let loaderSafetyTimer = null;
+
+        let gsapReady = false;
+        let scrollTriggerReady = false;
+
+        let animationContext = null;
+        let responsiveAnimations = null;
+
+        const pageStartTime = performance.now();
+
+        /*
+         * The page remains usable even if animation libraries
+         * or external fonts fail to load.
+         */
+
+        function finishLoading(animatePage = true) {
+            if (loadingFinished) return;
+
+            loadingFinished = true;
+
+            clearTimeout(loaderSafetyTimer);
+
+            document.body.classList.remove("is-loading");
+
+            if (loaderTimeline) {
+                loaderTimeline.kill();
+                loaderTimeline = null;
+            }
+
+            if (loader && loader.isConnected) {
+                loader.remove();
+            }
+
+            try {
+                fitAllTypography();
+
+                if (
+                    animatePage &&
+                    gsapReady &&
+                    !motionPreference.matches
+                ) {
+                    initializePageAnimations();
+                }
+            } catch (error) {
+                console.warn(
+                    "Animations unavailable. Showing the static page.",
+                    error
+                );
+
+                resetPageAnimations();
+            }
+
+            window.dispatchEvent(
+                new Event("loaderComplete")
+            );
+        }
+
+        /*
+         * This timer is registered before the remaining setup.
+         * It does not depend on GSAP, ScrollTrigger, images,
+         * fonts, or audio metadata.
+         */
+
+        loaderSafetyTimer = window.setTimeout(() => {
+            finishLoading(false);
+        }, 4500);
+
+        if (!motionPreference.matches) {
+            document.body.classList.add("is-loading");
+        }
+
+
+        /* =====================================================
+           03. RESPONSIVE SWIRL DISTORTION
+        ===================================================== */
+
+        function updateSwirlDistortion() {
+            const noise = $("#swirl-noise");
+            const displacement = $("#swirl-displacement");
+
+            const width = window.innerWidth;
+
+            if (width < 768) {
+                noise.setAttribute(
+                    "baseFrequency",
+                    "0.0045 0.0038"
+                );
+
+                displacement.setAttribute("scale", "85");
+            } else if (width < 1200) {
+                noise.setAttribute(
+                    "baseFrequency",
+                    "0.0032 0.0035"
+                );
+
+                displacement.setAttribute("scale", "125");
+            } else {
+                noise.setAttribute(
+                    "baseFrequency",
+                    "0.0022 0.0028"
+                );
+
+                displacement.setAttribute("scale", "180");
+            }
+        }
+
+
+        /* =====================================================
+           04. RESPONSIVE TYPOGRAPHY
+
+           Measure natural text widths and fit them to their
+           containers. This avoids horizontal overflow when
+           fonts load or the viewport changes.
+        ===================================================== */
+
+        function fitHeading(
+            heading,
+            lineSelector,
+            widthFactor = 0.99
+        ) {
+            if (!heading) return;
+
+            const lines = $$(lineSelector, heading);
+
+            const availableWidth = heading.clientWidth;
+
+            if (!lines.length || !availableWidth) return;
+
+            const referenceSize = 100;
+
+            heading.style.fontSize = `${referenceSize}px`;
+
+            const longestWidth = Math.max(
+                ...lines.map((line) => line.offsetWidth)
+            );
+
+            if (!longestWidth) {
+                heading.style.removeProperty("font-size");
+                return;
+            }
+
+            const fittedSize =
+                referenceSize *
+                (availableWidth / longestWidth) *
+                widthFactor;
+
+            heading.style.fontSize = `${fittedSize}px`;
+        }
+
+        function fitHeroTypography() {
+            const heading = $(".hero__heading");
+
+            if (!heading) return;
+
+            fitHeading(heading, ".hero__line", 0.99);
+
+            $$(".hero__line", heading).forEach((line) => {
+                const mask = line.parentElement;
+
+                const width = mask.clientWidth;
+                const naturalWidth = line.offsetWidth;
+
+                if (!width || !naturalWidth) return;
+
+                const horizontalScale =
+                    (width / naturalWidth) * 0.995;
+
+                /*
+                 * CSS scale is independent of GSAP's
+                 * vertical entrance transform.
+                 */
+
+                line.style.transform =
+                    `scaleX(${horizontalScale})`;
+            });
+        }
+
+        function fitFooterWordmark() {
+            const wrapper = $(".footer__wordmark-wrapper");
+            const wordmark = $(".footer__wordmark");
+
+            if (!wrapper || !wordmark) return;
+
+            const width = wrapper.clientWidth;
+            const naturalWidth = wordmark.offsetWidth;
+
+            if (!width || !naturalWidth) return;
+
+            const horizontalScale = width / naturalWidth;
+
+            wordmark.style.transform =
+                `scaleX(${horizontalScale})`;
+        }
+
+        function fitAllTypography() {
+            fitHeroTypography();
+
+            $$(".display-heading").forEach((heading) => {
+                fitHeading(heading, ".display-line");
+            });
+
+            fitHeading(
+                $(".contact__heading"),
+                ".contact__heading-line",
+                0.97
+            );
+
+            fitFooterWordmark();
+        }
+
+
+        /* =====================================================
+           05. PORTRAIT AND MICROPHONE FALLBACK
+        ===================================================== */
+
+        function setupPortrait(image, container) {
+            if (!image || !container) return;
+
+            function showPhoto() {
+                if (image.naturalWidth > 0) {
+                    container.classList.add("has-photo");
+                    image.hidden = false;
+                }
+            }
+
+            function showMicrophone() {
+                container.classList.remove("has-photo");
+                image.hidden = true;
+            }
+
+            image.addEventListener("load", showPhoto);
+
+            image.addEventListener("error", showMicrophone);
+
+            if (image.complete) {
+                if (image.naturalWidth > 0) {
+                    showPhoto();
+                } else {
+                    showMicrophone();
+                }
+            }
+        }
+
+        function initializePortraits() {
+            const microphone = $(".microphone", heroSubject);
+
+            if (
+                microphone &&
+                footerSubject &&
+                !$(".microphone", footerSubject)
+            ) {
+                footerSubject.appendChild(
+                    microphone.cloneNode(true)
+                );
+            }
+
+            setupPortrait($("#heroPortrait"), heroSubject);
+            setupPortrait($("#footerPortrait"), footerSubject);
+        }
+
+
+        /* =====================================================
+           06. NAVIGATION
+        ===================================================== */
+
+        function updateNavigation() {
+            nav.classList.toggle(
+                "is-scrolled",
+                window.scrollY > 24
+            );
+        }
+
+        function setMenuState(isOpen) {
+            nav.classList.toggle("is-open", isOpen);
+
+            document.body.classList.toggle(
+                "menu-open",
+                isOpen
+            );
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close menu" : "Open menu"
+            );
+
+            mobileMenu.setAttribute(
+                "aria-hidden",
+                String(!isOpen)
+            );
+
+            mobileMenu.inert = !isOpen;
+        }
+
+        menuToggle.addEventListener("click", () => {
+            setMenuState(
+                !nav.classList.contains("is-open")
+            );
+        });
+
+        $$("a", nav).forEach((link) => {
+            link.addEventListener("click", () => {
+                setMenuState(false);
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (
+                event.key === "Escape" &&
+                nav.classList.contains("is-open")
+            ) {
+                setMenuState(false);
+                menuToggle.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (
+                nav.classList.contains("is-open") &&
+                !nav.contains(event.target)
+            ) {
+                setMenuState(false);
+            }
+        });
+
+        document.addEventListener("focusin", (event) => {
+            if (
+                nav.classList.contains("is-open") &&
+                !nav.contains(event.target)
+            ) {
+                setMenuState(false);
+            }
+        });
+
+        window.addEventListener(
+            "scroll",
+            updateNavigation,
+            { passive: true }
+        );
+
+        /*
+         * Placeholder social links should not cause the
+         * page to unexpectedly jump back to the top.
+         */
+
+        $$('a[href="#"]').forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+            });
+        });
+
+
+        /* =====================================================
+           07. AUDIO PLAYER SETUP
+        ===================================================== */
+
+        const audioPlayers = [];
+
+        const waveformBarCount = 40;
+
+        let activePlayer = null;
+        let playbackRequest = 0;
+
+        function formatAudioTime(seconds) {
+            if (
+                !Number.isFinite(seconds) ||
+                seconds < 0
+            ) {
+                return "0:00";
+            }
+
+            const minutes = Math.floor(seconds / 60);
+            const remainder = Math.floor(seconds % 60);
+
+            return (
+                minutes +
+                ":" +
+                String(remainder).padStart(2, "0")
+            );
+        }
+
+
+        /* =====================================================
+           08. GENERATE DECORATIVE WAVEFORMS
+        ===================================================== */
+
+        function generateWaveform(container, trackIndex) {
+            const bars = [];
+
+            const fragment = document.createDocumentFragment();
+
+            let seed = (trackIndex + 1) * 137;
+
+            function nextRandom() {
+                seed = (seed * 9301 + 49297) % 233280;
+
+                return seed / 233280;
+            }
+
+            for (let index = 0; index < waveformBarCount; index++) {
+                const bar = document.createElement("span");
+
+                bar.className = "audio-card__bar";
+
+                bar.setAttribute("aria-hidden", "true");
+
+                const random = nextRandom();
+
+                const wave = Math.abs(
+                    Math.sin(index * 0.58 + trackIndex * 1.7)
+                );
+
+                const variation = Math.abs(
+                    Math.cos(index * 0.31 + trackIndex)
+                );
+
+                const height = Math.min(
+                    100,
+                    Math.round(
+                        12 +
+                        random * 43 +
+                        wave * 31 +
+                        variation * 14
+                    )
+                );
+
+                bar.style.setProperty(
+                    "--bar-height",
+                    `${height}%`
+                );
+
+                fragment.appendChild(bar);
+
+                bars.push(bar);
+            }
+
+            container.prepend(fragment);
+
+            return bars;
+        }
+
+
+        /* =====================================================
+           09. EXCLUSIVE AUDIO PLAYBACK
+
+           Starting any track immediately pauses every other
+           audio element, including pending play requests.
+        ===================================================== */
+
+        function pauseOtherPlayers(selectedPlayer) {
+            audioPlayers.forEach((player) => {
+                if (player !== selectedPlayer) {
+                    player.audio.pause();
+                    player.setPlaying(false);
+                }
+            });
+        }
+
+        async function togglePlayback(player) {
+            const audio = player.audio;
+
+            const alreadyActive =
+                activePlayer === player &&
+                !audio.paused;
+
+            const request = ++playbackRequest;
+
+            if (alreadyActive) {
+                activePlayer = null;
+
+                audio.pause();
+
+                player.setPlaying(false);
+
+                return;
+            }
+
+            /*
+             * Set ownership before requesting playback.
+             * Late events from older requests cannot take
+             * ownership away from the selected track.
+             */
+
+            activePlayer = player;
+
+            pauseOtherPlayers(player);
+
+            player.clearError();
+
+            if (audio.error) {
+                audio.load();
+            }
+
+            if (audio.ended) {
+                audio.currentTime = 0;
+            }
+
+            try {
+                await audio.play();
+
+                if (
+                    request !== playbackRequest ||
+                    activePlayer !== player
+                ) {
+                    if (activePlayer !== player) {
+                        audio.pause();
+                    }
+
+                    return;
+                }
+
+                player.setPlaying(!audio.paused);
+
+            } catch (error) {
+                if (request !== playbackRequest) return;
+
+                if (activePlayer === player) {
+                    activePlayer = null;
+                }
+
+                player.setPlaying(false);
+
+                if (error.name !== "AbortError") {
+                    player.showError(
+                        "Unable to play this recording."
+                    );
+                }
+            }
+        }
+
+
+        /* =====================================================
+           10. CREATE AUDIO PLAYER CARDS
+        ===================================================== */
+
+        function createAudioCard(track, index) {
+            const item = document.createElement("div");
+
+            item.className = "reads__item";
+
+            const card = document.createElement("article");
+
+            card.className = "audio-card";
+
+            card.setAttribute(
+                "aria-labelledby",
+                `audio-title-${index}`
+            );
+
+            card.innerHTML = `
+                <div class="audio-card__header">
+
+                    <h3
+                        class="audio-card__title"
+                        id="audio-title-${index}"
+                    ></h3>
+
+                    <p class="audio-card__style"></p>
+
+                </div>
+
+                <div class="audio-card__controls">
+
+                    <button
+                        type="button"
+                        class="audio-card__play"
+                        aria-pressed="false"
+                    >
+                        <svg
+                            class="audio-card__play-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-play"></use>
+                        </svg>
+
+                        <svg
+                            class="audio-card__pause-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-pause"></use>
+                        </svg>
+                    </button>
+
+                    <div class="audio-card__timeline">
+
+                        <div class="audio-card__waveform">
+
+                            <input
+                                class="audio-card__seek"
+                                type="range"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                value="0"
+                                disabled
+                            >
+
+                        </div>
+
+                        <div class="audio-card__times">
+                            <span class="audio-card__current">
+                                0:00
+                            </span>
+
+                            <span class="audio-card__duration">
+                                --:--
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p
+                    class="audio-card__message"
+                    role="status"
+                    hidden
+                ></p>
+
+                <audio preload="metadata" playsinline></audio>
+            `;
+
+            const title = $(".audio-card__title", card);
+            const style = $(".audio-card__style", card);
+            const audio = $("audio", card);
+            const playButton = $(".audio-card__play", card);
+            const waveform = $(".audio-card__waveform", card);
+            const seekControl = $(".audio-card__seek", card);
+            const currentTime = $(".audio-card__current", card);
+            const durationTime = $(".audio-card__duration", card);
+            const message = $(".audio-card__message", card);
+
+            title.textContent = track.title;
+            style.textContent = track.style;
+            durationTime.textContent = track.length;
+
+            playButton.setAttribute(
+                "aria-label",
+                `Play ${track.title}`
+            );
+
+            seekControl.setAttribute(
+                "aria-label",
+                `Seek through ${track.title}`
+            );
+
+            const bars = generateWaveform(waveform, index);
+
+            let previousBarCount = -1;
+
+            function setPlaying(isPlaying) {
+                card.classList.toggle(
+                    "is-playing",
+                    isPlaying
+                );
+
+                playButton.setAttribute(
+                    "aria-pressed",
+                    String(isPlaying)
+                );
+
+                playButton.setAttribute(
+                    "aria-label",
+                    `${isPlaying ? "Pause" : "Play"} ${track.title}`
+                );
+            }
+
+            function showError(text) {
+                message.textContent = text;
+                message.hidden = false;
+
+                setPlaying(false);
+            }
+
+            function clearError() {
+                message.hidden = true;
+                message.textContent = "";
+            }
+
+            function updateProgress() {
+                const seconds = audio.currentTime || 0;
+
+                currentTime.textContent =
+                    formatAudioTime(seconds);
+
+                const validDuration =
+                    Number.isFinite(audio.duration) &&
+                    audio.duration > 0;
+
+                const progress = validDuration
+                    ? Math.min(
+                        1,
+                        Math.max(0, seconds / audio.duration)
+                    )
+                    : 0;
+
+                const playedBars = Math.ceil(
+                    progress * bars.length
+                );
+
+                if (playedBars !== previousBarCount) {
+                    bars.forEach((bar, barIndex) => {
+                        bar.classList.toggle(
+                            "is-played",
+                            barIndex < playedBars
+                        );
+                    });
+
+                    previousBarCount = playedBars;
+                }
+
+                seekControl.value = validDuration
+                    ? seconds
+                    : 0;
+
+                if (validDuration) {
+                    seekControl.setAttribute(
+                        "aria-valuetext",
+                        `${formatAudioTime(seconds)} of ${
+                            formatAudioTime(audio.duration)
+                        }`
+                    );
+                }
+            }
+
+            function updateDuration() {
+                if (
+                    !Number.isFinite(audio.duration) ||
+                    audio.duration <= 0
+                ) {
+                    return;
+                }
+
+                durationTime.textContent =
+                    formatAudioTime(audio.duration);
+
+                seekControl.max = audio.duration;
+                seekControl.disabled = false;
+
+                clearError();
+                updateProgress();
+            }
+
+            const player = {
+                audio,
+                card,
+                track,
+                setPlaying,
+                showError,
+                clearError,
+                updateProgress
+            };
+
+            audioPlayers.push(player);
+
+            playButton.addEventListener("click", () => {
+                togglePlayback(player);
+            });
+
+            audio.addEventListener("play", () => {
+                if (
+                    activePlayer !== player ||
+                    audio.paused
+                ) {
+                    audio.pause();
+                    setPlaying(false);
+
+                    return;
+                }
+
+                pauseOtherPlayers(player);
+
+                clearError();
+                setPlaying(true);
+            });
+
+            audio.addEventListener("playing", () => {
+                if (activePlayer !== player) {
+                    audio.pause();
+                    setPlaying(false);
+
+                    return;
+                }
+
+                setPlaying(true);
+            });
+
+            audio.addEventListener("pause", () => {
+                if (!audio.paused) return;
+
+                setPlaying(false);
+
+                if (activePlayer === player) {
+                    activePlayer = null;
+                }
+            });
+
+            audio.addEventListener(
+                "loadedmetadata",
+                updateDuration
+            );
+
+            audio.addEventListener(
+                "durationchange",
+                updateDuration
+            );
+
+            audio.addEventListener(
+                "timeupdate",
+                updateProgress
+            );
+
+            audio.addEventListener(
+                "seeked",
+                updateProgress
+            );
+
+            seekControl.addEventListener("input", () => {
+                if (
+                    !Number.isFinite(audio.duration) ||
+                    audio.duration <= 0
+                ) {
+                    return;
+                }
+
+                const requestedTime = Number(
+                    seekControl.value
+                );
+
+                try {
+                    audio.currentTime = Math.min(
+                        audio.duration,
+                        Math.max(0, requestedTime)
+                    );
+
+                    updateProgress();
+                } catch (error) {
+                    updateProgress();
+                }
+            });
+
+            audio.addEventListener("ended", () => {
+                setPlaying(false);
+
+                if (activePlayer === player) {
+                    activePlayer = null;
+                    playbackRequest++;
+                }
+
+                try {
+                    audio.currentTime = 0;
+                } catch (error) {
+                    // A missing media source may not be seekable.
+                }
+
+                updateProgress();
+            });
+
+            audio.addEventListener("error", () => {
+                if (activePlayer === player) {
+                    activePlayer = null;
+                    playbackRequest++;
+                }
+
+                seekControl.disabled = true;
+
+                durationTime.textContent = track.length;
+
+                showError("Recording unavailable.");
+            });
+
+            audio.preload = "metadata";
+            audio.src = track.file;
+
+            item.appendChild(card);
+
+            return item;
+        }
+
+        function buildAudioPlayers() {
+            if (!readsGrid || audioPlayers.length) return;
+
+            const fragment = document.createDocumentFragment();
+
+            tracks.forEach((track, index) => {
+                fragment.appendChild(
+                    createAudioCard(track, index)
+                );
+            });
+
+            readsGrid.appendChild(fragment);
+        }
+
+
+        /* =====================================================
+           11. SERVICE ROW TOUCH FEEDBACK
+        ===================================================== */
+
+        function initializeServiceRows() {
+            $$(".service-row").forEach((row) => {
+                let tapTimer;
+
+                function removeFeedback() {
+                    clearTimeout(tapTimer);
+
+                    row.classList.remove("is-tapped");
+                }
+
+                row.addEventListener("pointerdown", (event) => {
+                    if (event.pointerType === "mouse") return;
+
+                    removeFeedback();
+
+                    row.classList.add("is-tapped");
+                });
+
+                row.addEventListener("pointerup", (event) => {
+                    if (event.pointerType === "mouse") return;
+
+                    clearTimeout(tapTimer);
+
+                    tapTimer = setTimeout(
+                        removeFeedback,
+                        300
+                    );
+                });
+
+                row.addEventListener(
+                    "pointercancel",
+                    removeFeedback
+                );
+
+                row.addEventListener(
+                    "pointerleave",
+                    removeFeedback
+                );
+            });
+        }
+
+
+        /* =====================================================
+           12. ABOUT PARAGRAPH WORD SPLITTING
+        ===================================================== */
+
+        function splitAboutWords() {
+            const paragraph = $("#aboutParagraph");
+
+            if (!paragraph) return [];
+
+            const existingWords = $$(
+                ".about__word",
+                paragraph
+            );
+
+            if (existingWords.length) {
+                return existingWords;
+            }
+
+            const originalText = paragraph.textContent
+                .trim()
+                .replace(/\s+/g, " ");
+
+            const words = originalText.split(" ");
+
+            const fragment = document.createDocumentFragment();
+
+            words.forEach((word, index) => {
+                const span = document.createElement("span");
+
+                span.className = "about__word";
+                span.textContent = word;
+
+                fragment.appendChild(span);
+
+                if (index < words.length - 1) {
+                    fragment.appendChild(
+                        document.createTextNode(" ")
+                    );
+                }
+            });
+
+            paragraph.replaceChildren(fragment);
+
+            return $$(".about__word", paragraph);
+        }
+
+
+        /* =====================================================
+           13. GSAP LIBRARY LOADING
+
+           The loader fallback is independent of both CDN
+           requests so the website remains accessible offline
+           or if the CDN is unavailable.
+        ===================================================== */
+
+        function loadExternalScript(url) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+
+                script.src = url;
+                script.async = true;
+
+                script.onload = () => resolve();
+
+                script.onerror = () => {
+                    reject(
+                        new Error(`Could not load ${url}`)
+                    );
+                };
+
+                document.body.appendChild(script);
+            });
+        }
+
+        async function loadAnimationLibraries() {
+            try {
+                await loadExternalScript(
+                    "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+                );
+
+                gsapReady = typeof window.gsap !== "undefined";
+
+                if (!gsapReady) return;
+
+                await loadExternalScript(
+                    "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+                );
+
+                scrollTriggerReady =
+                    typeof window.ScrollTrigger !== "undefined";
+
+                if (scrollTriggerReady) {
+                    gsap.registerPlugin(ScrollTrigger);
+                }
+            } catch (error) {
+                /*
+                 * Navigation, layout, photos and audio do not
+                 * depend on animation library availability.
+                 */
+
+                console.warn(
+                    "Optional animation libraries unavailable.",
+                    error
+                );
+            }
+        }
+
+
+        /* =====================================================
+           14. CURVED LETTER LOADING ANIMATION
+        ===================================================== */
+
+        function animateLoader() {
+            if (loadingFinished) return;
+
+            if (
+                !gsapReady ||
+                motionPreference.matches ||
+                !loader
+            ) {
+                finishLoading(false);
+                return;
+            }
+
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            const arcHeight = Math.min(
+                height * 0.36,
+                width < 768 ? 240 : 380
+            );
+
+            const travelDistance = Math.min(
+                width * 0.65,
+                900
+            );
+
+            loaderTimeline = gsap.timeline({
+                defaults: {
+                    ease: "power3.out"
+                },
+
+                onComplete: () => {
+                    finishLoading(true);
+                }
+            });
+
+            loaderTimeline.fromTo(
+                loaderBackground,
+
+                {
+                    scale: 1.3,
+                    opacity: 0.35
+                },
+
+                {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 2.2,
+                    ease: "power2.out"
+                },
+
+                0
+            );
+
+            loaderLetters.forEach((letter, index) => {
+                const progress = { value: 0 };
+
+                const startX = -travelDistance - index * 8;
+                const startY = height * 0.42;
+
+                const controlX = -travelDistance * 0.45;
+                const controlY = -arcHeight * 1.4;
+
+                const startRotation = -45 - index * 3;
+
+                const startTime = 0.06 + index * 0.14;
+
+                gsap.set(letter, {
+                    x: startX,
+                    y: startY,
+                    rotation: startRotation,
+                    scale: 0.55,
+                    autoAlpha: 0
+                });
+
+                loaderTimeline.to(
+                    progress,
+
+                    {
+                        value: 1,
+                        duration: 1.15,
+                        ease: "power2.out",
+
+                        onUpdate: () => {
+                            const t = progress.value;
+                            const inverse = 1 - t;
+
+                            const x =
+                                inverse * inverse * startX +
+                                2 * inverse * t * controlX;
+
+                            const y =
+                                inverse * inverse * startY +
+                                2 * inverse * t * controlY;
+
+                            gsap.set(letter, {
+                                x,
+                                y,
+                                rotation: startRotation * inverse,
+                                scale: 0.55 + t * 0.45
+                            });
+                        }
+                    },
+
+                    startTime
+                );
+
+                loaderTimeline.to(
+                    letter,
+
+                    {
+                        autoAlpha: 1,
+                        duration: 0.28,
+                        ease: "power1.out"
+                    },
+
+                    startTime
+                );
+            });
+
+            loaderTimeline.to(
+                loaderWord,
+
+                {
+                    scale: 1.025,
+                    duration: 0.28,
+                    ease: "power2.out"
+                },
+
+                2
+            );
+
+            loaderTimeline.to(
+                loaderWord,
+
+                {
+                    yPercent: -22,
+                    autoAlpha: 0,
+                    duration: 0.45,
+                    ease: "power2.in"
+                },
+
+                2.25
+            );
+
+            loaderTimeline.to(
+                loaderBackground,
+
+                {
+                    scale: 1.15,
+                    duration: 0.8,
+                    ease: "power3.inOut"
+                },
+
+                2.25
+            );
+
+            loaderTimeline.to(
+                loader,
+
+                {
+                    yPercent: -100,
+                    duration: 0.8,
+                    ease: "power4.inOut"
+                },
+
+                2.25
+            );
+
+            /*
+             * Compensate for a short CDN/font wait without
+             * letting an unusually slow request prolong loading.
+             */
+
+            const elapsed =
+                (performance.now() - pageStartTime) / 1000;
+
+            if (elapsed > 0.15) {
+                loaderTimeline.timeScale(
+                    Math.min(1.45, 3.05 / Math.max(2.1, 3.05 - elapsed))
+                );
+            }
+        }
+
+
+        /* =====================================================
+           15. HERO ANIMATION
+        ===================================================== */
+
+        function animateHero() {
+            const heroLines = $$(".hero__line");
+
+            /*
+             * Preserve each line's fitted horizontal scale
+             * while animating it vertically behind its mask.
+             */
+
+            const heroTimeline = gsap.timeline({
+                defaults: {
+                    ease: "power4.out"
+                }
+            });
+
+            heroTimeline.from(
+                ".nav__inner",
+
+                {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.8,
+                    clearProps: "transform,opacity"
+                },
+
+                0
+            );
+
+            heroLines.forEach((line, index) => {
+                const mask = line.parentElement;
+
+                const scale =
+                    (mask.clientWidth / line.offsetWidth) *
+                    0.995;
+
+                gsap.set(line, {
+                    scaleX: scale,
+                    yPercent: 115
+                });
+
+                heroTimeline.to(
+                    line,
+
+                    {
+                        yPercent: 0,
+                        duration: 1.15,
+                        ease: "power4.out"
+                    },
+
+                    0.04 + index * 0.13
+                );
+            });
+
+            heroTimeline.from(
+                ".hero__panel",
+
+                {
+                    opacity: 0,
+                    y: 45,
+                    duration: 1.25,
+                    ease: "power3.out",
+                    clearProps: "transform,opacity"
+                },
+
+                0.32
+            );
+
+            heroTimeline.from(
+                ".hero__shadow",
+
+                {
+                    opacity: 0,
+                    duration: 1.1,
+                    clearProps: "opacity"
+                },
+
+                0.4
+            );
+
+            heroTimeline.from(
+                ".hero__subject",
+
+                {
+                    opacity: 0,
+                    y: 65,
+                    duration: 1.25,
+                    ease: "power3.out",
+                    clearProps: "transform,opacity"
+                },
+
+                0.45
+            );
+
+            heroTimeline.from(
+                ".hero__demo",
+
+                {
+                    opacity: 0,
+                    y: 28,
+                    scale: 0.87,
+                    duration: 0.8,
+                    ease: "back.out(1.5)"
+                },
+
+                0.9
+            );
+
+            heroTimeline.from(
+                ".hero__description",
+
+                {
+                    opacity: 0,
+                    y: 25,
+                    duration: 0.8,
+                    clearProps: "transform,opacity"
+                },
+
+                0.85
+            );
+
+            heroTimeline.from(
+                ".hero__actions .btn",
+
+                {
+                    opacity: 0,
+                    y: 25,
+                    duration: 0.75,
+                    stagger: 0.1,
+                    clearProps: "transform,opacity"
+                },
+
+                0.95
+            );
+
+            const floatingCard = gsap.to(".hero__demo", {
+                y: -12,
+                duration: 2.6,
+                delay: 1.75,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            if (scrollTriggerReady) {
+                ScrollTrigger.create({
+                    trigger: ".hero__visual",
+                    start: "top bottom",
+                    end: "bottom top",
+
+                    onToggle: (self) => {
+                        if (self.isActive) {
+                            floatingCard.resume();
+                        } else {
+                            floatingCard.pause();
+                        }
+                    }
+                });
+            }
+        }
+
+
+        /* =====================================================
+           16. ABOUT WORD REVEAL
+        ===================================================== */
+
+        function animateAbout() {
+            const words = splitAboutWords();
+
+            if (!words.length) return;
+
+            gsap.fromTo(
+                words,
+
+                {
+                    color: "#8a8a8a"
+                },
+
+                {
+                    color: "#f5f5f5",
+
+                    duration: 0.7,
+
+                    stagger: {
+                        each: 0.18,
+                        from: "start"
+                    },
+
+                    ease: "none",
+
+                    scrollTrigger: {
+                        trigger: "#aboutParagraph",
+                        start: "top 82%",
+                        end: "bottom 42%",
+                        scrub: 0.65,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+
+            gsap.fromTo(
+                ".about__heading-wrapper",
+
+                {
+                    scale: 1,
+                    opacity: 1,
+                    yPercent: 0
+                },
+
+                {
+                    scale: 0.91,
+                    opacity: 0.12,
+                    yPercent: -5,
+
+                    transformOrigin: "center center",
+                    ease: "none",
+
+                    scrollTrigger: {
+                        trigger: ".about__inner",
+
+                        start: "top 24%",
+
+                        end: () => {
+                            const headingHeight = $(
+                                ".about__heading-wrapper"
+                            ).offsetHeight;
+
+                            return `+=${headingHeight + window.innerHeight * 0.24}`;
+                        },
+
+                        scrub: 0.8,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+        }
+
+
+        /* =====================================================
+           17. READS CARD ANIMATIONS
+        ===================================================== */
+
+        function animateReads() {
+            const cards = $$(".reads__item");
+
+            if (!cards.length) return;
+
+            responsiveAnimations = gsap.matchMedia();
+
+            responsiveAnimations.add(
+                "(min-width: 1050px)",
+                () => {
+                    gsap.from(cards, {
+                        opacity: 0,
+                        y: 95,
+
+                        duration: 1.05,
+                        stagger: 0.13,
+
+                        ease: "power4.out",
+
+                        clearProps: "transform,opacity",
+
+                        scrollTrigger: {
+                            trigger: readsGrid,
+                            start: "top 87%",
+                            once: true
+                        }
+                    });
+                }
+            );
+
+            responsiveAnimations.add(
+                "(max-width: 1049px)",
+                () => {
+                    cards.forEach((card, index) => {
+                        const isTablet =
+                            window.innerWidth >= 700;
+
+                        gsap.from(card, {
+                            opacity: 0,
+                            y: 65,
+
+                            duration: 0.9,
+
+                            delay:
+                                isTablet && index % 2 === 1
+                                    ? 0.12
+                                    : 0,
+
+                            ease: "power3.out",
+
+                            clearProps: "transform,opacity",
+
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top 90%",
+                                once: true
+                            }
+                        });
+                    });
+                }
+            );
+        }
+
+
+        /* =====================================================
+           18. SERVICES ANIMATIONS
+        ===================================================== */
+
+        function animateServices() {
+            gsap.from(".services__intro", {
+                opacity: 0,
+                y: 25,
+
+                duration: 0.85,
+                ease: "power3.out",
+
+                clearProps: "transform,opacity",
+
+                scrollTrigger: {
+                    trigger: ".services__intro",
+                    start: "top 90%",
+                    once: true
+                }
+            });
+
+            $$(".services__item").forEach((item) => {
+                gsap.from(item, {
+                    opacity: 0,
+                    y: 38,
+
+                    duration: 0.9,
+                    ease: "power3.out",
+
+                    clearProps: "transform,opacity",
+
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 91%",
+                        once: true
+                    }
+                });
+            });
+        }
+
+
+        /* =====================================================
+           19. CONTACT AND FOOTER ANIMATIONS
+        ===================================================== */
+
+        function animateContactAndFooter() {
+            const contactTimeline = gsap.timeline({
+                defaults: {
+                    ease: "power3.out"
+                },
+
+                scrollTrigger: {
+                    trigger: ".contact__panel",
+                    start: "top 86%",
+                    once: true
+                }
+            });
+
+            contactTimeline.from(
+                ".contact__panel",
+
+                {
+                    opacity: 0,
+                    scale: 0.965,
+                    duration: 1.15,
+                    clearProps: "transform,opacity"
+                },
+
+                0
+            );
+
+            contactTimeline.from(
+                ".contact__heading-line",
+
+                {
+                    opacity: 0,
+                    y: 45,
+                    duration: 1.05,
+                    stagger: 0.12,
+                    ease: "power4.out",
+                    clearProps: "transform,opacity"
+                },
+
+                0.18
+            );
+
+            contactTimeline.from(
+                ".contact__actions",
+
+                {
+                    opacity: 0,
+                    y: 24,
+                    duration: 0.85,
+                    clearProps: "transform,opacity"
+                },
+
+                0.65
+            );
+
+            gsap.from(".footer__column", {
+                opacity: 0,
+                y: 25,
+
+                duration: 0.85,
+                stagger: 0.12,
+
+                ease: "power3.out",
+
+                clearProps: "transform,opacity",
+
+                scrollTrigger: {
+                    trigger: ".footer__top",
+                    start: "top 95%",
+                    once: true
+                }
+            });
+
+            const footerTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".footer__visual",
+                    start: "top bottom",
+                    once: true
+                }
+            });
+
+            footerTimeline.from(
+                ".footer__wordmark-wrapper",
+
+                {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1.35,
+                    ease: "power4.out",
+                    clearProps: "transform,opacity"
+                },
+
+                0
+            );
+
+            footerTimeline.from(
+                ".footer__subject",
+
+                {
+                    opacity: 0,
+                    y: 65,
+                    duration: 1.35,
+                    ease: "power3.out",
+                    clearProps: "transform,opacity"
+                },
+
+                0.15
+            );
+        }
+
+
+        /* =====================================================
+           20. ANIMATION INITIALIZATION AND CLEANUP
+        ===================================================== */
+
+        function resetPageAnimations() {
+            if (responsiveAnimations) {
+                responsiveAnimations.revert();
+                responsiveAnimations = null;
+            }
+
+            if (animationContext) {
+                animationContext.revert();
+                animationContext = null;
+            }
+
+            const animatedSelectors = [
+                ".nav__inner",
+                ".hero__panel",
+                ".hero__subject",
+                ".hero__demo",
+                ".hero__description",
+                ".hero__actions .btn",
+                ".about__heading-wrapper",
+                ".reads__item",
+                ".services__intro",
+                ".services__item",
+                ".contact__panel",
+                ".contact__heading-line",
+                ".contact__actions",
+                ".footer__column",
+                ".footer__wordmark-wrapper",
+                ".footer__subject"
+            ];
+
+            $$(animatedSelectors.join(",")).forEach((element) => {
+                element.style.removeProperty("opacity");
+                element.style.removeProperty("visibility");
+                element.style.removeProperty("transform");
+            });
+
+            $$(".about__word").forEach((word) => {
+                word.style.removeProperty("color");
+            });
+
+            fitAllTypography();
+        }
+
+        function initializePageAnimations() {
+            if (
+                !gsapReady ||
+                motionPreference.matches ||
+                animationContext
+            ) {
+                return;
+            }
+
+            animationContext = gsap.context(() => {
+                /*
+                 * Avoid replaying the hero intro when opening
+                 * a direct link to a lower section.
+                 */
+
+                if (window.scrollY < window.innerHeight * 0.5) {
+                    animateHero();
+                } else {
+                    gsap.to(".hero__demo", {
+                        y: -12,
+                        duration: 2.6,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut"
+                    });
+                }
+
+                if (scrollTriggerReady) {
+                    animateAbout();
+                    animateReads();
+                    animateServices();
+                    animateContactAndFooter();
+                }
+            });
+
+            if (scrollTriggerReady) {
+                ScrollTrigger.refresh();
+            }
+        }
+
+
+        /* =====================================================
+           21. REDUCED MOTION PREFERENCE CHANGES
+        ===================================================== */
+
+        function handleMotionChange() {
+            if (motionPreference.matches) {
+                finishLoading(false);
+
+                resetPageAnimations();
+
+                return;
+            }
+
+            if (
+                loadingFinished &&
+                gsapReady &&
+                !animationContext
+            ) {
+                try {
+                    initializePageAnimations();
+                } catch (error) {
+                    resetPageAnimations();
+                }
+            }
+        }
+
+        if (motionPreference.addEventListener) {
+            motionPreference.addEventListener(
+                "change",
+                handleMotionChange
+            );
+        } else if (motionPreference.addListener) {
+            motionPreference.addListener(
+                handleMotionChange
+            );
+        }
+
+
+        /* =====================================================
+           22. RESPONSIVE RESIZE AND FONT HANDLING
+        ===================================================== */
+
+        let resizeFrame = null;
+        let resizeTimer = null;
+
+        let previousViewportWidth =
+            document.documentElement.clientWidth;
+
+        function refreshLayout() {
+            fitAllTypography();
+
+            updateSwirlDistortion();
+
+            if (
+                window.innerWidth >= 900 &&
+                nav.classList.contains("is-open")
+            ) {
+                setMenuState(false);
+            }
+
+            if (scrollTriggerReady && loadingFinished) {
+                ScrollTrigger.refresh();
+            }
+        }
+
+        window.addEventListener(
+            "resize",
+
+            () => {
+                const currentWidth =
+                    document.documentElement.clientWidth;
+
+                /*
+                 * Avoid rebuilding typography continuously
+                 * when mobile browser controls change height.
+                 */
+
+                if (currentWidth !== previousViewportWidth) {
+                    previousViewportWidth = currentWidth;
+
+                    cancelAnimationFrame(resizeFrame);
+
+                    resizeFrame = requestAnimationFrame(() => {
+                        fitAllTypography();
+                    });
+
+                    clearTimeout(resizeTimer);
+
+                    resizeTimer = setTimeout(
+                        refreshLayout,
+                        180
+                    );
+                }
+            },
+
+            { passive: true }
+        );
+
+        if (document.fonts) {
+            document.fonts.ready.then(() => {
+                refreshLayout();
+            }).catch(() => {
+                fitAllTypography();
+            });
+        }
+
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                finishLoading(false);
+
+                setMenuState(false);
+
+                refreshLayout();
+
+                updateNavigation();
+            }
+        });
+
+
+        /* =====================================================
+           23. START THE WEBSITE
+        ===================================================== */
+
+        function initializeWebsite() {
+            /*
+             * Core functionality is independent of the
+             * animation CDN and the loader.
+             */
+
+            updateSwirlDistortion();
+            initializePortraits();
+            updateNavigation();
+            fitAllTypography();
+            buildAudioPlayers();
+            initializeServiceRows();
+
+            if (motionPreference.matches) {
+                finishLoading(false);
+
+                /*
+                 * Load libraries without animating so a later
+                 * change to motion preferences is supported.
+                 */
+
+                loadAnimationLibraries();
+
+                return;
+            }
+
+            const fontReady = document.fonts
+                ? document.fonts.load('400 100px "Anton"')
+                : Promise.resolve();
+
+            const fontTimeout = new Promise((resolve) => {
+                setTimeout(resolve, 500);
+            });
+
+            const librariesReady = loadAnimationLibraries();
+
+            const libraryTimeout = new Promise((resolve) => {
+                setTimeout(resolve, 1100);
+            });
+
+            Promise.all([
+                Promise.race([
+                    fontReady.catch(() => {}),
+                    fontTimeout
+                ]),
+
+                Promise.race([
+                    librariesReady,
+                    libraryTimeout
+                ])
+            ])
+            .then(() => {
+                if (loadingFinished) return;
+
+                fitAllTypography();
+
+                if (gsapReady) {
+                    animateLoader();
+                } else {
+                    finishLoading(false);
+                }
+            })
+            .catch(() => {
+                finishLoading(false);
+            });
+        }
+
+        try {
+            initializeWebsite();
+        } catch (error) {
+            console.warn(
+                "The page is using its static fallback.",
+                error
+            );
+
+            finishLoading(false);
+        }
+    </script>
+
+</body>
+</html>
+```
