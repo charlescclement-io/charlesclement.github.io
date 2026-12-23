@@ -17,6 +17,8 @@
 <script>
 document.documentElement.classList.add('is-loading','pre-intro');
 try{history.scrollRestoration='manual';}catch(e){}
+window.__hash=location.hash;
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 window.scrollTo(0,0);
 document.addEventListener('touchmove',function(e){if(document.documentElement.classList.contains('is-loading'))e.preventDefault();},{passive:false});
 setTimeout(function(){
@@ -970,11 +972,8 @@ function initModal() {
       const j = await r.json().catch(() => ({})); ok = r.ok && (j.success === true || j.success === 'true');
     } catch (x) { ok = false; }
     send.disabled = false; send.textContent = 'Send message';
-    if (ok) { form.reset(); done('Message sent.', "Thank you. I'll reply as soon as I can."); }
-    else {
-      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Voice-over enquiry from ' + data.name) + '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + '\n' + data.email);
-      done('Almost there.', 'Your email app should open with the message ready to send. If it does not, write to ' + SITE.email + '.');
-    }
+    if (ok) { form.reset(); done('Message sent.', "Thank you. I'll reply to the email you gave me as soon as I can, so keep an eye on your inbox."); }
+    else { err.textContent = "Sorry, that didn't send. Please check your connection and try again."; err.hidden = false; }
   });
 }
 
@@ -1011,6 +1010,12 @@ function initPeek() {
 /* ---------------------------------------------------------------------
    Nav, menu, smooth anchors
    --------------------------------------------------------------------- */
+// a link like .../#reads opens the loader first, then glides to that section
+function goToHash() {
+  const h = window.__hash; window.__hash = ''; if (!h || h === '#top' || h === '#') return;
+  let el = null; try { el = document.querySelector(h); } catch (e) {}
+  if (el) setTimeout(() => scrollToEl(el), 450);
+}
 function scrollToEl(el) {
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 });
@@ -1202,7 +1207,7 @@ function dockPanel() {
 }
 
 function finishInstant() {
-  window.__ready = true; root.classList.remove('is-loading', 'pre-intro');
+  window.__ready = true; root.classList.remove('is-loading', 'pre-intro'); goToHash();
   dockPanel(); $('#letters').style.display = 'none';
   $('#statN').textContent = TRACKS.length;
   if (hasGSAP && !reduce) { setupLenis(); setupScroll(); }
@@ -1241,7 +1246,7 @@ function runIntro() {
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => {
     dockPanel(); root.classList.remove('is-loading'); gsap.set('#nav', { clearProps: 'all' });
-    if (lenis) lenis.start(); window.__ready = true; ScrollTrigger.refresh();
+    if (lenis) lenis.start(); window.__ready = true; ScrollTrigger.refresh(); goToHash();
   } });
 
   // 1) letters type in
@@ -1333,7 +1338,7 @@ function init() {
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})(); 
+})();
 
 </script>
 </body>
